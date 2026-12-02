@@ -11,7 +11,7 @@ Use this when the user names a library, CLI, framework, or API, or hands over do
 ## Procedure
 1. **Scope the harvest.** Pin the target version, the docs entry points (stable docs, API reference, examples gallery, changelog), and any topics the user cares about. If no version is given, default to the current stable release and say so in the skill.
 
-2. **Delegate extraction to an executor subagent.** Doc crawling is multi-step work, so don't do it inline. If you are already running as an executor, crawl it yourself instead of starting another one. In the brief, include the URLs, the version, and the topics. Ask the executor for a dense markdown digest written to a file on the box under `/workspace/skill-harvest/<name>/digest.md`, covering:
+2. **Delegate extraction to an executor subagent.** Doc crawling is multi-step work, so don't do it inline. If you are already running as an executor, crawl it yourself instead of starting another one. In the brief, include the URLs, the version, and the topics. Ask the executor for a dense markdown digest written to `<name>/digest.md` in a harvest working directory (specified by the user or inferred from the environment), covering:
    - the API surface (key classes, functions, signatures, CLI flags),
    - canonical usage (copy-ready code snippets),
    - idioms and patterns,
@@ -28,7 +28,7 @@ Use this when the user names a library, CLI, framework, or API, or hands over do
 
 5. **Distill the doctrine.** Read the digest and name the tool's underlying philosophy and structural constraints in a few short rules (for example "stay symbolic; truncate last" or "build before animate"). The doctrine goes at the end of the description and leads the body.
 
-6. **Draft the skill.** Write it to `/workspace/skill-harvest/<name>/SKILL-body.md` with these parts:
+6. **Draft the skill.** Write it to `<name>/SKILL-body.md` in that same harvest working directory (specified or inferred), with these parts:
    - **Name**: kebab-case, usually the tool's name.
    - **Description**: one line that starts with when to use it, then the coverage, then `Doctrine:` and the rules. This line is all a reader sees when deciding whether to load the skill, so lead with the trigger.
    - **When to Use**: clear triggers.
@@ -40,7 +40,7 @@ Use this when the user names a library, CLI, framework, or API, or hands over do
 
    Strip vendor house style. When the source is one company's docs or guidelines and the skill is meant to be general-purpose, remove that vendor's branding, product plugs, house copywriting rules, logo and font guidance (for example a named in-house typeface), and anything else that applies only to the vendor's own products. Keep them only when the user asks for a vendor-specific skill.
 
-7. **Save and check it.** Subagents can't save skills, so the main assistant saves it with UpdateSkill (action `write`, passing the body as `$file:` plus the path). Each saved body is cut off silently at about 100 KB. For anything bigger, split it into linked skills, such as `<name>` for the core reference and `<name>-examples` for the gallery, and add a line at the end of the core skill pointing to the other. After saving, compare the tail of `/home/box/agent-data/workflows/<id>/SKILL.md` against the source to confirm nothing was cut. Tell the user about the new skill as a `sand-workflow:<id>` link.
+7. **Save and check it.** Subagents can't save skills, so the main assistant saves it with UpdateSkill (action `write`, passing the body as `$file:` plus the path). Each saved body is cut off silently at about 100 KB. For anything bigger, split it into linked skills, such as `<name>` for the core reference and `<name>-examples` for the gallery, and add a line at the end of the core skill pointing to the other. After saving, compare the tail of the saved `<id>/SKILL.md` in the skills directory (specified by the user or inferred from the environment) against the source to confirm nothing was cut. Tell the user about the new skill as a `sand-workflow:<id>` link.
 
 ## Pitfalls
 - **Truncation.** Bodies over about 100 KB are cut off without an error, so always check the tail after saving.
