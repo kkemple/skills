@@ -20,17 +20,17 @@ The audit is adversarial by design. The assessor assumes the skill will run in a
 
 The audit target is a single file. Know its shape before judging it:
 
-- Each skill is one `SKILL.md` at `/home/box/agent-data/workflows/<id>/SKILL.md`: YAML frontmatter (`name`, `description`) followed by a Markdown body. Read it with the Read tool.
+- Each skill is one `SKILL.md` at `<id>/SKILL.md` in the skills directory (specified by the user or inferred from the environment): YAML frontmatter (`name`, `description`) followed by a Markdown body. Read it with the Read tool.
 - A skill is saved with the UpdateSkill tool as a single body. There are no helper files, scripts, or assets beside it; any script the skill needs must be inlined in a code block.
 - A saved body is cut off at about 100 KB. Bodies over about 95 KB are at risk, and a truncated body usually ends mid-sentence or inside an unclosed code fence.
 - The description is the only part an agent sees before deciding to load the skill. It must lead with the trigger ("Use when …") and should end with a one-line doctrine.
-- Skills refer to each other by id in backticks (`writing-style`, `manim-examples`). Every such reference must resolve to a directory in `/home/box/agent-data/workflows/` or to a built-in skill.
+- Skills refer to each other by id in backticks (`writing-style`, `manim-examples`). Every such reference must resolve to a directory in the skills directory (specified by the user or inferred from the environment) or to a built-in skill.
 
 ## Execution Flow
 
 ### Phase 1 — Ingest the Skill
 
-* Resolve the target from context: a skill id or name the user gave ("audit the manim skill"), a path, or text pasted into the conversation. Read `/home/box/agent-data/workflows/<id>/SKILL.md` directly when an id or name is given. Ask the user which skill to audit only when no reference is present.
+* Resolve the target from context: a skill id or name the user gave ("audit the manim skill"), a path, or text pasted into the conversation. Read `<id>/SKILL.md` in that skills directory (specified or inferred) directly when an id or name is given. Ask the user which skill to audit only when no reference is present.
 * Read the full file, frontmatter included. Hold the full text as the working document; summarize nothing yet.
 * Identify the skill's trigger, stated purpose, phase or procedure structure, output format, doctrine or key principles, and verification checklist.
 * Record each missing element as a structural gap before proceeding.
@@ -42,7 +42,7 @@ Run these checks on the raw file and report each failure as a HIGH finding (it p
 * **Size**: body under about 95 KB (`wc -c`). Over that, recommend splitting into linked skills (the pattern `manim` / `manim-examples` uses).
 * **Truncation**: the file ends on a complete sentence or block, and the count of lines starting with a code fence is even.
 * **Frontmatter**: `name` matches the directory id; `description` exists, leads with the trigger, and ends with a doctrine line.
-* **References**: every backticked skill id resolves; every tool the skill tells the agent to use exists in this environment; no paths, agents, subagents, or configuration from another agent environment (for example `~/.pi`, a named helper agent that does not exist here, or a person's local home directory).
+* **References**: every backticked skill id resolves; every tool the skill tells the agent to use exists in this environment; no paths, agents, subagents, or configuration from another agent environment (for example a tool-specific config directory, a named helper agent that does not exist here, or a person's local home directory).
 * **Self-containment**: no instruction depends on a helper file that is not inlined.
 
 ### Phase 3 — Counter-Context Audit
@@ -116,7 +116,7 @@ The report card above is the complete output. Begin directly with the report car
 
 ## Fallbacks
 
-* **Skill not found**: list the directory ids in `/home/box/agent-data/workflows/` that are closest to the requested name and ask which one.
+* **Skill not found**: list the directory ids in the skills directory (specified by the user or inferred from the environment) that are closest to the requested name and ask which one.
 * **File looks truncated**: report the mechanical-integrity finding first and audit the text that exists; mark every finding near the cut as provisional.
 * **Docs unreachable during the currency check**: state which claims went unchecked rather than scoring them.
 * **Batch request ("audit all my skills")**: produce one report card per skill, then a one-table summary of scores and HIGH findings.
