@@ -18,7 +18,7 @@ Copy this template directory, rename it, and fill in the domain-specific content
 - [ ] Replace the `<!-- DOMAIN: -->` confidence rubric in SKILL.md with domain-specific thresholds (or keep defaults)
 - [ ] Add the authoritative deterministic validator to `scripts/` (required; see `scripts/README.md` for the pattern): the same check that gates acceptance in production (compiler, schema validator, linter, test runner), emitting findings JSON with exit codes 0/1/2
 - [ ] Populate `references/gotchas.md` after first real run — add entries whenever an agent gets something wrong
-- [ ] Fill in `evals/evals.json` (required): at least one fixture with a seeded defect per hard-reject constraint class, graded on the first attempt
+- [ ] Fill in `evals/cases/<id>/case.json` (required; schema in the skill-evals harness): at least one case with a seeded defect per hard-reject constraint class, graded on the first attempt by a deterministic grader
 
 ## Ontology
 
@@ -254,7 +254,7 @@ The SKILL.md stays under 500 lines. Domain-specific detail lives in reference fi
 ### Other
 
 - `scripts/` — the authoritative deterministic validator, returning structured JSON (see `scripts/README.md` for design pattern and example). Required.
-- `evals/` — `evals.json` plus fixtures with seeded defects, graded on the first attempt. Required.
+- `evals/cases/<id>/` — `case.json`, fixtures with seeded defects, oracle and mutant responses, graded on the first attempt. Required.
 
 ## Template Directory Structure
 
@@ -271,5 +271,5 @@ The SKILL.md stays under 500 lines. Domain-specific detail lives in reference fi
 ├── references/                 # Domain knowledge loaded on demand
 │   └── (domain-specific)
 └── evals/                      # Seeded-defect fixtures and cases, graded on the first attempt
-    └── evals.json
+    └── cases/<id>/case.json
 ```

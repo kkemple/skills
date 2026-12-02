@@ -1,0 +1,23 @@
+{
+ "id": "section-text-3000-limit",
+ "skill": "blockkit-builder",
+ "prompt": "Build a Slack message that posts the full release notes in the fixture (notes.txt) as body text. Do not drop any of it.",
+ "output_format": "Reply with the final Block Kit JSON payload in one ```json block.",
+ "fixtures": [
+  "notes.txt"
+ ],
+ "grader": "python3 grade.py --response {response}",
+ "mutants": [
+  {
+   "file": "mutants/one-overlimit-section.md",
+   "expected_errors": [
+    "[Block:Section]C03"
+   ]
+  }
+ ],
+ "known_gaps": [
+  "grader is the skill's validate-json.sh only (validity). a short valid payload that drops the notes would pass. that is a fitness miss, not a validity miss.",
+  "fixture is exactly 4000 characters, which is over the documented 3000-character section text cap ([Block:Section]C03)."
+ ],
+ "synthetic": true
+}

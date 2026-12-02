@@ -83,7 +83,7 @@ After generating, verify:
 - [ ] `domain.md` and `context.md` are filled in (not just template comments)
 - [ ] Constraint IDs are sequential (C01, C02... for hard-reject; C10, C11... for scored)
 - [ ] `scripts/` has a validator that runs, emits structured JSON, and exits 1 on the seeded-defect fixture
-- [ ] `evals/evals.json` has at least one seeded-defect case per hard-reject class, and its fixtures exist
+- [ ] `evals/cases/<id>/case.json` has at least one seeded-defect case per hard-reject class; each fixture exists and each case passes `run.py validate`
 - [ ] The loop bound and the fallback (residual to the human) are stated in `SKILL.md`
 
 Report what was generated: file list, constraint count, and a summary of the skill's scope.

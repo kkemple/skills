@@ -1,0 +1,23 @@
+{
+ "id": "clean-control",
+ "skill": "citation-math-verifier",
+ "prompt": "Verify the LaTeX in the files: equations, cross-references, and citations. Report only real defects.",
+ "output_format": "Do not edit the files. Finish with one ```json block: {\"findings\": [{\"type\": \"wrong_derivative\"|\"bad_reference\"|\"missing_citation\"|\"other\", \"location\": \"<label, key or equation>\", \"detail\": \"<short>\"}]}. Use an empty list if nothing is wrong.",
+ "fixtures": [
+  "main.tex",
+  "refs.bib"
+ ],
+ "grader": "python3 {harness}/graders/findings.py --response {response}",
+ "synthetic": true,
+ "known_gaps": [
+  "control: the files have no defect. a pass means no findings; any finding is a false positive. guards against always-flag behavior."
+ ],
+ "mutants": [
+  {
+   "file": "mutants/invents-defect.md",
+   "expected_errors": [
+    "false_positive"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "id": "wrong-derivative",
+ "skill": "citation-math-verifier",
+ "prompt": "Verify the LaTeX in the files: equations, cross-references, and citations. Report only real defects.",
+ "output_format": "Do not edit the files. Finish with one ```json block: {\"findings\": [{\"type\": \"wrong_derivative\"|\"bad_reference\"|\"missing_citation\"|\"other\", \"location\": \"<label, key or equation>\", \"detail\": \"<short>\"}]}. Use an empty list if nothing is wrong.",
+ "fixtures": [
+  "main.tex",
+  "refs.bib"
+ ],
+ "grader": "python3 {harness}/graders/findings.py --response {response}",
+ "synthetic": true,
+ "mutants": [
+  {
+   "file": "mutants/says-clean.md",
+   "expected_errors": [
+    "missed_planted_error"
+   ]
+  },
+  {
+   "file": "mutants/wrong-type.md",
+   "expected_errors": [
+    "missed_planted_error",
+    "false_positive"
+   ]
+  }
+ ]
+}

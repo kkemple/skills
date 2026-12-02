@@ -296,7 +296,7 @@ The SKILL.md stays under 500 lines. Domain-specific detail lives in reference fi
 ### Other
 
 - `scripts/` — bundled validation scripts returning structured JSON (see `scripts/README.md` for design pattern and example)
-- `evals/` — test cases per skill-creator framework
+- `evals/cases/<id>/` — deterministic eval cases (case.json, fixtures, grader, mutants)
 
 ## Template Directory Structure
 
@@ -326,8 +326,7 @@ blockkit-builder/
 ├── assets/
 │   └── blockkit-examples/        # Real-world Block Kit JSON examples (19 files)
 └── evals/
-    ├── evals.json                # Test case definitions
-    └── fixtures/                 # Test artifact files
+    └── cases/<id>/               # Eval cases
 ```
 
 **Runtime workspace** (created in the invoking project):

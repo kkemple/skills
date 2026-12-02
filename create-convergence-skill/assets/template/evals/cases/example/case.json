@@ -1,0 +1,10 @@
+{
+ "id": "example",
+ "skill": "<skill-name>",
+ "prompt": "<what the user asks the skill to do>",
+ "output_format": "<how the answer must be shaped so the grader can parse it>",
+ "fixtures": ["<artifact-with-one-seeded-defect>"],
+ "grader": "<command that exits 0 or 1 and prints {\"pass\": bool, \"errors\": [{\"code\", \"msg\"}]}; call the skill's own scripts/<validator>>",
+ "mutants": [{"file": "mutants/<known-wrong-response>.md", "expected_errors": ["<constraint ID the response violates, e.g. C01>"]}],
+ "known_gaps": ["<what the skill's own validator misses that this case catches>"]
+}
