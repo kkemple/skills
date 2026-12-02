@@ -1,6 +1,6 @@
 # Output template
 
-This is the structure for every guide claude-tutor produces. The section order is fixed because it embodies the backward-design sequence: orient to the question, motivate the payoff, build intuition before formalism, address what the learner already gets wrong, then practice, then self-check, then a small handful of next steps.
+This is the structure for every guide tutor produces. The section order is fixed because it embodies the backward-design sequence: orient to the question, motivate the payoff, build intuition before formalism, address what the learner already gets wrong, then practice, then self-check, then a small handful of next steps.
 
 A worked example follows the template.
 

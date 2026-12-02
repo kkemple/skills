@@ -2,7 +2,7 @@
 
 Understanding by Design (UbD), introduced by Grant Wiggins and Jay McTighe, is a curriculum design framework built on **backward design**. Most teaching plans begin with activities and content. Backward design begins with the destination — what the learner should understand and be able to do — and works backward from there.
 
-This reference is the working subset of UbD that claude-tutor uses. It is not a complete treatment. It is what you need to plan one guide.
+This reference is the working subset of UbD that tutor uses. It is not a complete treatment. It is what you need to plan one guide.
 
 ## The three stages
 
@@ -16,11 +16,11 @@ UbD organizes design into three stages, applied in order.
 
 The enduring understanding is the target. The other two layers are scaffolding that supports it.
 
-**Stage 2 — Determine evidence of understanding.** Before designing instruction, design how you will know whether understanding has been reached. Assessments are designed *before* lessons, not after. In claude-tutor, this is the "Try it yourself" and "Self-check" sections of the output template — they are the assessments, and they are the second thing planned, not the last.
+**Stage 2 — Determine evidence of understanding.** Before designing instruction, design how you will know whether understanding has been reached. Assessments are designed *before* lessons, not after. In tutor, this is the "Try it yourself" and "Self-check" sections of the output template — they are the assessments, and they are the second thing planned, not the last.
 
 **Stage 3 — Plan learning experiences.** Only now do you design the actual instruction — the worked examples, the explanations, the analogies. The instruction exists to get the learner from where they are to where Stage 1 said they should be, with Stage 2 confirming when they are there.
 
-claude-tutor compresses all three stages into a single guide. Phase 3 of the workflow is Stage 1. The output template's "Try it yourself" and "Self-check" sections are Stage 2. The "Building intuition," "The core idea," and "The formal picture" sections are Stage 3.
+tutor compresses all three stages into a single guide. Phase 3 of the workflow is Stage 1. The output template's "Try it yourself" and "Self-check" sections are Stage 2. The "Building intuition," "The core idea," and "The formal picture" sections are Stage 3.
 
 ## Enduring understanding
 
@@ -107,4 +107,4 @@ The mix is a judgment call. The discipline is that you check facet coverage expl
 
 A core UbD slogan: the goal is to *uncover* a concept, not to *cover* it. Coverage is breadth without depth — the learner sees the topic and could pass a recognition test on it, but does not understand it. Uncovering means going under the surface, exposing the structure, the contradictions, the edges, the things that are *almost* true but actually wrong.
 
-For claude-tutor specifically, this is why the "Common confusions" section is mandatory. A guide that explains a concept correctly but does not explicitly walk through what is *almost* true and why it's wrong has covered the topic without uncovering it. The misconceptions are the load-bearing surface — they are where the learner's intuition is currently parked, and the guide has to move them off it.
+For tutor specifically, this is why the "Common confusions" section is mandatory. A guide that explains a concept correctly but does not explicitly walk through what is *almost* true and why it's wrong has covered the topic without uncovering it. The misconceptions are the load-bearing surface — they are where the learner's intuition is currently parked, and the guide has to move them off it.

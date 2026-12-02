@@ -1,4 +1,4 @@
-# Writing style for claude-tutor study guides
+# Writing style for tutor study guides
 
 The voice of the produced guide is **warm but austere**. It addresses the learner directly. It does not pad. It does not perform. It does not flatter.
 

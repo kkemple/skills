@@ -1,9 +1,9 @@
 ---
-name: claude-tutor
+name: tutor
 description: "Produce a learner-facing study guide on a single concept using the Understanding by Design framework. Use this skill whenever a user wants to learn something specific — phrases like 'teach me X', 'help me understand Y', 'I want to learn Z', 'I'm trying to wrap my head around', 'walk me through', 'tutor me on', 'I need to grok', or 'create a study guide for'. The skill interviews the learner to anchor the target concept, diagnose prior knowledge and misconceptions, then produces a single Markdown study guide built on backward design and the Six Facets of Understanding. Trigger even when the user doesn't say the word 'guide' — if they want to actually learn a thing, this is the right tool. Trigger only when the user wants a durable study artifact on a bounded concept."
 ---
 
-# claude-tutor
+# tutor
 
 Take a learner who says "teach me X" and produce a study guide that actually teaches X. The conversation is the elicitation phase. The Markdown guide is the artifact.
 
