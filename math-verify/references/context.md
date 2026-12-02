@@ -52,7 +52,7 @@ Mathematical verification uses the default confidence thresholds:
 - Drop: issue < 0.60
 
 Weighting adjustments for this domain:
-- **Mechanical checks** (index balance, dimensional analysis, operator formatting) weight issue confidence high (0.9+) because they're deterministic
+- **Mechanical checks** (index balance, dimensional analysis, operator formatting) weight issue confidence high (0.9+) only when a script confirms them (`citation-math-verifier`); unscripted, score them like any other finding
 - **Notation conventions** weight by how universal the convention is — $\Delta$ for Laplacian is universal (high), $\sigma_{ij}$ vs $S_{ij}$ for strain rate varies by subcommunity (medium)
 - **Proof gap assessment** weights by how standard the audience is expected to find the skipped step — routine machinery for the work's field = low confidence it's a real gap; nonstandard = high
 - **Framework-level assessments** (C20-C22: constructive instance, necessity, generality) weight medium — these are real concerns but involve more judgment than constraint checking

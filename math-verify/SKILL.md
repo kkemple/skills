@@ -63,7 +63,7 @@ These are the structural rules of the system. They govern how roles, constraints
 
 11. Confidence is scored per-finding with two independent dimensions: issue confidence and fix confidence. Weighting signals are domain-specific. **Why:** A finding can be certainly wrong but hard to fix (high issue, low fix) or easy to fix but uncertain (low issue, high fix). Scoring both dimensions independently lets the orchestrator make nuanced decisions — escalating real problems without confident fixes, dropping uncertain problems regardless of how easy they'd be to fix.
 
-12. The loop is bounded. After N cycles (default: 3), unresolved findings become residual and surface to the human with full context. **Why:** Without bounds, a model correcting itself is an infinite loop. Diminishing returns set in quickly — if three rounds of validator/optimizer/fixer can't resolve a finding, it's likely a judgment call that requires human input.
+12. The loop is bounded. After N cycles (default: 3; this is the one place the round count is set, so link here instead of restating it), unresolved findings become residual and surface to the human with full context. **Why:** Without bounds, a model correcting itself is an infinite loop. Diminishing returns set in quickly — if three rounds of validator/optimizer/fixer can't resolve a finding, it's likely a judgment call that requires human input.
 
 13. Recurring findings — the same issue appearing after being fixed in a previous round — escalate to the human regardless of confidence. **Why:** A finding that survives its own fix is evidence that the fix was wrong or that the issue is structural. Continuing to auto-fix it wastes cycles. The human needs to see it.
 
@@ -92,7 +92,7 @@ Before entering the loop, the orchestrator verifies:
 - [ ] `main.tex` compiles without errors (pdflatex pass)
 - [ ] `references.bib` exists (even if incomplete — citation-sweep handles completeness)
 - [ ] Source blog post available for cross-referencing derivations (optional but recommended)
-- [ ] CLAUDE.md section available for cross-referencing key constants and identities (optional)
+- [ ] Notes file with key constants and identities for cross-referencing (optional)
 
 If pre-flight fails, stop and report what's missing to the user.
 
@@ -211,7 +211,7 @@ Thresholds:
 - Drop: issue < 0.60
 
 Weighting for mathematical verification:
-- Mechanical checks (C06 index balance, C23 dimensional consistency, C25 operator formatting): issue confidence 0.9+ — deterministic
+- Mechanical checks (C06 index balance, C23 dimensional consistency, C25 operator formatting): issue confidence 0.9+ only when a script confirms it (see `citation-math-verifier`); an unscripted reading is scored like any other finding
 - Proof logic (C01, C02, C04): issue confidence from independent re-derivation — high if the step genuinely fails, lower if ambiguous
 - Convention checks (C24, C26): weight by how universal the convention is for the target audience
 - Framework-level (C20-C22): medium weight — real concerns but involve more judgment
@@ -241,8 +241,7 @@ The SKILL.md stays under 500 lines. Domain-specific detail lives in reference fi
 
 ### Other
 
-- `scripts/` — bundled validation scripts returning structured JSON (see `scripts/README.md` for design pattern and example)
-- `evals/` — test cases per skill-creator framework
+- Deterministic checks (compile, chktex, bibliography keys, cross-references, SymPy asserts) live in the sibling `citation-math-verifier` skill. Run it first; its findings are script-verified and outrank the validator's reading. This skill ships no scripts or evals of its own.
 
 ## Template Directory Structure
 
@@ -254,10 +253,6 @@ The SKILL.md stays under 500 lines. Domain-specific detail lives in reference fi
 │   ├── orchestrator.md             # Role → responsibilities → competencies (full picture)
 │   ├── fixer.md                # Role → responsibilities → competencies (fix report + constraints)
 │   └── optimizer.md            # Role → responsibilities → competencies (domain + context only)
-├── scripts/                    # Bundled validation scripts returning structured JSON
-│   └── (domain-specific)
-├── references/                 # Domain knowledge loaded on demand
-│   └── (domain-specific)
-└── evals/                      # Test cases per skill-creator framework
-    └── evals.json
+└── references/                 # Domain knowledge loaded on demand
+    └── (domain-specific)
 ```
