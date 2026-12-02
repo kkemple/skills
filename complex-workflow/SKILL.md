@@ -1,6 +1,6 @@
 ---
 name: complex-workflow
-description: "Plan and execute complex multi-step tasks using a five-role agent system (Orchestrator, Planner, Auditor, Executor, Drift Monitor) with strict role isolation. Use this skill when the user has a complex, multi-step task that benefits from upfront planning and verified execution — refactors spanning multiple files, multi-stage deployments, data migrations, large feature implementations, or any workflow where steps depend on each other and mistakes compound. Trigger on phrases like 'plan this out', 'step by step', 'complex task', 'careful execution', 'verify each step', or when the task clearly has sequential dependencies and the cost of a wrong step is high."
+description: "Plan and execute complex multi-step tasks using a five-role agent system (Orchestrator, Planner, Auditor, Executor, Drift Monitor) with strict role isolation. Use this skill only when the user asks for planned, audited execution of a task with sequential dependencies where a wrong step is costly or hard to undo — multi-file refactors, multi-stage deployments, data migrations. Trigger on explicit requests like 'plan this out and verify each step', 'careful execution with audits', or 'use complex-workflow'. Do not trigger on a bare 'step by step' or 'complex task', on questions, single-file edits, or work that one agent can do and check directly."
 ---
 
 # Complex Workflow
@@ -33,11 +33,11 @@ The Orchestrator reads the plan, creates a task per step (verbatim descriptions)
 
 ### Phase 3: Execute — Orchestrator brokers Executor ↔ Auditor
 
-For each step: the Orchestrator dispatches the Executor to prepare an execution plan, passes it to the Auditor for pre-execution audit, loops until approved, tells the Executor to execute, passes the result to the Auditor for post-execution audit. After each completed step, the Orchestrator dispatches the Drift Monitor. All communication is Orchestrator-mediated.
+For each step: the Orchestrator dispatches the Executor to prepare an execution plan, passes it to the Auditor for pre-execution audit, loops until approved (at most 3 submissions per step; see Bounded iteration), tells the Executor to execute, passes the result to the Auditor for post-execution audit. After each completed step, the Orchestrator dispatches the Drift Monitor. All communication is Orchestrator-mediated.
 
 ### Phase 4: Error Recovery — Orchestrator decides
 
-On Auditor deviation/error: the Orchestrator either course corrects the Executor (cascading task reset, fresh re-execution) or escalates to the human. Recurring failures on the same step always escalate. If replanning is needed, the Planner is relaunched from scratch.
+On Auditor deviation/error: the Orchestrator either course corrects the Executor (cascading task reset, fresh re-execution) or escalates to the human. Recurring failures on the same step always escalate. Every loop is bounded: when a bound is hit, the fallback is to stop and escalate to the human with the Auditor's latest report, leaving the workspace in place. If replanning is needed, the Planner is relaunched from scratch.
 
 ### Drift Monitoring and Re-anchor
 

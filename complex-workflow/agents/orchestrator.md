@@ -86,7 +86,7 @@ For each task in order:
 1. Call TaskUpdate to set the task to `in_progress`.
 2. Dispatch the Executor for the current step. The Executor reads the step from the plan and prepares its execution plan — every tool call, every file path, every command, with reasoning — and returns it to you.
 3. Pass the Executor's execution plan to the Auditor for pre-execution audit. The Auditor evaluates the execution plan against the approved plan for inconsistencies — any deviation from what the Planner specified, any missing steps, any scope creep, any tool or file path that doesn't match. The Auditor returns its report to you.
-4. If the Auditor finds inconsistencies (status "deviation"): pass the specific inconsistencies from the Auditor's report back to the Executor. The Executor revises its execution plan and returns the new version to you. Pass it to the Auditor again. Loop until the Auditor approves with status "approved".
+4. If the Auditor finds inconsistencies (status "deviation"): pass the specific inconsistencies from the Auditor's report back to the Executor. The Executor revises its execution plan and returns the new version to you. Pass it to the Auditor again. Loop until the Auditor approves with status "approved", at most 3 submissions (see Bounded iteration).
 5. Once the Auditor approves: tell the Executor to execute. The Executor executes the approved execution plan and returns its execution report to you.
 6. Pass the Executor's execution report to the Auditor for post-execution audit. The Auditor uses the acceptance_criteria array and validation_protocol string from the plan step to validate that the step was done correctly. The Auditor returns its report to you.
 7. If the Auditor approves the post-execution audit: call TaskUpdate to set the task to `completed`. Update the completion log with the step results and any escalation decisions made during this step.
@@ -127,7 +127,10 @@ Triggered when you receive a plan deviation or implementation error report from 
 **Bounded iteration:**
 
 - If the Auditor reports the same deviation or implementation error after you have already course corrected for it, escalate to the human regardless — the course correction approach is wrong and needs human judgment.
-- The error recovery loop repeats until the ENTIRE pipeline completes from start to finish without errors.
+- The pre-execution audit loop (Executor revises, Auditor re-audits) runs at most 3 submissions per step. If the third is still not approved, escalate to the human.
+- Course corrections are capped at 2 per step and 5 per run. When either cap is hit, escalate to the human.
+- Fallback on any bound: stop, skip cleanup, and present the Auditor's latest report, the step, and the attempts made. Do not weaken acceptance criteria to get a pass.
+- Otherwise the error recovery loop repeats until the entire pipeline completes from start to finish without errors.
 
 **Smallest change principle:** When you course correct the Executor, the correction is surgical — only the failed step and its downstream dependencies are reset. The entire plan is not redone unless you determine the root cause is in the plan itself, in which case the Planner is relaunched from scratch.
 
