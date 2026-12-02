@@ -33,8 +33,7 @@ Orchestrator dispatches Validator + Optimizer (parallel)
 - `blockkit-builder/` — builds and validates Slack Block Kit JSON (5 roles — adds Generator with interactive/auto modes)
 
 **Tooling:**
-- `create-convergence-skill/` — generates new convergence skills from an interview process; bundles the canonical template at `assets/template/`
-- `scan-convergence-opportunities/` — surveys a project for artifacts that would benefit from convergence skills
+- `create-convergence-skill/` — generates new convergence skills from an interview process; bundles the canonical template at `assets/template/`. Its scan mode surveys a project for artifacts that would benefit from convergence skills
 
 ### Complex Workflow
 

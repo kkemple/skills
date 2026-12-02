@@ -1,6 +1,6 @@
 ---
 name: create-convergence-skill
-description: "Create a self-correcting validation skill that iteratively improves an artifact through parallel validity and fitness checks. Use this skill when the user has a recurring artifact type — code, schemas, configs, documents, designs — that needs both structural rule compliance AND quality assessment for an audience. Trigger when someone wants to set up automated review for API schemas, database migrations, codebase audits, design system checks, documentation review, infrastructure configs, data pipeline validation, or any domain where both 'is it correct' and 'is it good' matter. Also trigger on phrases like 'set up a review process', 'create a validation workflow', 'I need automated checking for', or 'build a quality gate for'."
+description: "Create a self-correcting validation skill that iteratively improves an artifact through parallel validity and fitness checks. Use this skill when the user has a recurring artifact type — code, schemas, configs, documents, designs — that needs both structural rule compliance AND quality assessment for an audience. Trigger when someone wants to set up automated review for API schemas, database migrations, codebase audits, design system checks, documentation review, infrastructure configs, data pipeline validation, or any domain where both 'is it correct' and 'is it good' matter. Also trigger on phrases like 'set up a review process', 'create a validation workflow', 'I need automated checking for', or 'build a quality gate for'. Also use it in scan mode when the user asks where convergence skills would help in a project: 'what should I validate', 'where are my quality gaps', 'what needs automated review'."
 ---
 
 # Create Convergence Skill
@@ -98,7 +98,21 @@ If the user has a sample artifact, offer to run the new skill against it as vali
 - Agent files should NOT be modified during instantiation — they define roles and responsibilities that are universal across all convergence skills. Domain-specific competencies come from the reference files.
 - For any file that might be converted to PDF by pandoc, write math as LaTeX inline (e.g., `$x^2$`)
 
+## Scan mode
+
+When the user wants to know where convergence skills would help, survey the project instead of generating anything.
+
+An artifact is a candidate only when all four hold: (1) it has constraints that can be checked mechanically, (2) it has a quality dimension that needs judgment for a specific audience, (3) it recurs, (4) existing tooling does not already cover both. If only one dimension applies, a simpler tool fits better.
+
+1. **Survey.** Read the project from root for config and schema files (rules), docs and review artifacts (quality expectations and audience), code conventions, and CI (what is already automated).
+2. **Match.** Compare each artifact type against `references/known-patterns.md`; adapt the catalog's validity and fitness dimensions to what the project actually shows. For types not in the catalog, apply the four-condition test in `references/structural-signature.md`.
+3. **Assess coverage.** Linters and type checkers cover some validity, CI covers some constraints, manual review covers fitness inconsistently. Report an artifact as already covered when tooling handles both dimensions.
+4. **Report.** For each opportunity give: artifact type, what it is here, validity dimension, fitness dimension, audience, existing coverage, gap, priority (high, medium, low), and a recommended skill name. Be conservative; only report where the architecture adds value.
+5. **Teach and grow.** Explain the shape briefly so the user can spot candidates later. For a new pattern, offer to append it to `references/known-patterns.md`.
+6. **Hand off.** For any opportunity the user picks, continue with Step 1 above with the scan's findings pre-populated.
+
 ## Progressive disclosure
 
 - `references/architecture-overview.md` — read this to understand the convergence architecture before explaining it to the user or generating a skill
+- `references/known-patterns.md` and `references/structural-signature.md` — scan mode only: the catalog of known patterns and the four-condition test
 - `assets/template/` — the complete template directory; copy this to create a new skill
