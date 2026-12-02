@@ -26,16 +26,16 @@ Use this when someone asks how they show up in ChatGPT or AI search, why AI reco
 
 ## Setup
 
-1. Clone the official repo if it is not already on the box, and record the SHA you are using:
+1. Clone the official repo if it is not already on the box, into a working directory (specified by the user or inferred from the environment). Call the clone `$OPENAEO` and record the SHA you are using:
 
 ```bash
-git clone --depth 1 https://github.com/wespreadjam/openaeo.git /workspace/openaeo
-git -C /workspace/openaeo log -1 --format='%H %ci %s'
+git clone --depth 1 https://github.com/wespreadjam/openaeo.git "$OPENAEO"
+git -C "$OPENAEO" log -1 --format='%H %ci %s'
 ```
 
-Reuse a clone if it is already there, but check that SHA. The helper scripts need Python 3 and the standard library only. Confirm them with `python3 -I /workspace/openaeo/skills/openaeo/scripts/tests/test_scripts.py`. Call the clone `$OPENAEO` below.
+Reuse a clone if it is already there, but check that SHA. The helper scripts need Python 3 and the standard library only. Confirm them with `python3 -I $OPENAEO/skills/openaeo/scripts/tests/test_scripts.py`.
 
-2. Put everything in an `aeo/` folder in the working directory (use `/workspace/aeo/<brand-slug>/` when there is no project repo, and treat that folder as `aeo/`):
+2. Put everything in an `aeo/` folder in the project working directory (specified by the user or inferred from the environment; when there is no project repo, use a directory named `<brand-slug>/` and treat that folder as `aeo/`):
 
 | File | What it is |
 |---|---|
