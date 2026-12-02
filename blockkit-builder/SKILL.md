@@ -311,7 +311,7 @@ blockkit-builder/
 │   └── optimizer.md              # Role → responsibilities → competencies (domain + context only)
 ├── scripts/
 │   ├── README.md                 # Design pattern for validation scripts
-│   └── validate-json.sh          # Structural JSON validation (C01-C04)
+│   └── validate-json.sh          # Structural JSON validation (C01-C04, id limits, section/header limits)
 ├── references/
 │   ├── constraints/
 │   │   ├── core.md               # Universal constraints (C01-C10)
