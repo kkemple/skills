@@ -31,6 +31,7 @@ Have a conversation with the user to understand their domain. Extract answers to
 - **What makes it good for the audience?** Readability, coherence, usability, performance, clarity — things a reviewer would flag as "technically correct but not good." These become the optimizer's domain and context.
 - **Who's the audience?** The people who receive or review the artifact — teammates, users, referees, compliance reviewers. Determines what "fit" means.
 - **What goes wrong?** Common mistakes, recurring review feedback, known pitfalls. These seed the gotchas file.
+- **What is the authoritative validator?** The compiler, schema validator, linter, or test runner that decides acceptance in production. It becomes the deterministic script. If none exists, say so and plan to write one for every constraint a script can decide.
 
 People don't think in terms of "constraints" and "fitness." They think "what would my reviewer flag" or "what keeps breaking in code review." Extract the structure from their natural description.
 
@@ -63,7 +64,7 @@ Read `references/architecture-overview.md` for context on the convergence archit
 3. Remove the instantiation checklist from `SKILL.md` (lines 10-21 of the template — it's scaffolding that doesn't belong in a real skill)
 4. Replace the `<!-- DOMAIN: -->` pre-flight placeholder with domain-specific checks
 5. Replace the `<!-- DOMAIN: -->` confidence rubric placeholder with domain-specific weighting
-6. Fill in `references/constraints.md` — hard-reject and scored constraints with IDs, confidence signals, and the hard exclusion note
+6. Write the authoritative deterministic validator into `scripts/` (findings JSON with constraint ID, location, evidence; exit 0 clean, 1 findings, 2 error), then fill in `references/constraints.md` — hard-reject and scored constraints with IDs, confidence signals, and the hard exclusion note
 7. Fill in `references/domain.md` — field knowledge, quality signals, common patterns
 8. Fill in `references/context.md` — audience, venue/target, thresholds, pipeline position
 9. Fill in `references/log-format.md` — replace the `<!-- DOMAIN: -->` placeholder with the project's log directory, filename convention, and any domain-specific log fields. Logs are how the convergence loop improves across runs; the orchestrator writes them before the gotcha review.
@@ -81,6 +82,9 @@ After generating, verify:
 - [ ] `constraints.md` has a hard exclusion note at the bottom
 - [ ] `domain.md` and `context.md` are filled in (not just template comments)
 - [ ] Constraint IDs are sequential (C01, C02... for hard-reject; C10, C11... for scored)
+- [ ] `scripts/` has a validator that runs, emits structured JSON, and exits 1 on the seeded-defect fixture
+- [ ] `evals/evals.json` has at least one seeded-defect case per hard-reject class, and its fixtures exist
+- [ ] The loop bound and the fallback (residual to the human) are stated in `SKILL.md`
 
 Report what was generated: file list, constraint count, and a summary of the skill's scope.
 

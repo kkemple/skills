@@ -16,9 +16,9 @@ Copy this template directory, rename it, and fill in the domain-specific content
 - [ ] Fill in `references/context.md` — audience, venue, thresholds, weighting signals
 - [ ] Replace the `<!-- DOMAIN: -->` pre-flight checks in SKILL.md with domain-specific checks
 - [ ] Replace the `<!-- DOMAIN: -->` confidence rubric in SKILL.md with domain-specific thresholds (or keep defaults)
-- [ ] Add domain-specific validation scripts to `scripts/` (see `scripts/README.md` for the pattern)
+- [ ] Add the authoritative deterministic validator to `scripts/` (required; see `scripts/README.md` for the pattern): the same check that gates acceptance in production (compiler, schema validator, linter, test runner), emitting findings JSON with exit codes 0/1/2
 - [ ] Populate `references/gotchas.md` after first real run — add entries whenever an agent gets something wrong
-- [ ] Create test cases in `evals/evals.json`
+- [ ] Fill in `evals/evals.json` (required): at least one fixture with a seeded defect per hard-reject constraint class, graded on the first attempt
 
 ## Ontology
 
@@ -78,11 +78,13 @@ These are the structural rules of the system. They govern how roles, constraints
 
 11. Confidence is scored per-finding with two independent dimensions: issue confidence and fix confidence. Weighting signals are domain-specific. **Why:** A finding can be certainly wrong but hard to fix (high issue, low fix) or easy to fix but uncertain (low issue, high fix). Scoring both dimensions independently lets the orchestrator make nuanced decisions — escalating real problems without confident fixes, dropping uncertain problems regardless of how easy they'd be to fix.
 
-12. The loop is bounded. After N cycles (default: 3), unresolved findings become residual and surface to the human with full context. **Why:** Without bounds, a model correcting itself is an infinite loop. Diminishing returns set in quickly — if three rounds of validator/optimizer/fixer can't resolve a finding, it's likely a judgment call that requires human input.
+12. The loop is bounded. After N cycles (default: 3), unresolved findings become residual and surface to the human with full context. The fallback is fixed: stop fixing, report the residual, and never weaken a constraint to get a pass. **Why:** Without bounds, a model correcting itself is an infinite loop. Diminishing returns set in quickly — if three rounds of validator/optimizer/fixer can't resolve a finding, it's likely a judgment call that requires human input.
 
 13. Recurring findings — the same issue appearing after being fixed in a previous round — escalate to the human regardless of confidence. **Why:** A finding that survives its own fix is evidence that the fix was wrong or that the issue is structural. Continuing to auto-fix it wastes cycles. The human needs to see it.
 
 14. Validator and optimizer start each round fresh — they read the current artifact and their respective lens (constraints or domain+context) with no memory of prior rounds. The orchestrator is the only agent that holds history across rounds. **Why:** Fresh assessment each round ensures findings reflect the artifact's actual state.
+
+15. Every instantiation has three things before it ships: an authoritative deterministic validator in `scripts/` (the same source of truth that governs acceptance in production), structured errors (findings JSON with constraint ID, location, and evidence, never bare pass/fail), and bounded iteration with a defined fallback (rule 12). **Why:** A judge without feedback cannot be corrected, feedback without a ceiling never stops, and a validator that is only a model reading prose is not the standard production applies. Constraints the script cannot decide stay with the LLM validator.
 
 ## The Loop
 
@@ -251,8 +253,8 @@ The SKILL.md stays under 500 lines. Domain-specific detail lives in reference fi
 
 ### Other
 
-- `scripts/` — bundled validation scripts returning structured JSON (see `scripts/README.md` for design pattern and example)
-- `evals/` — test cases per skill-creator framework
+- `scripts/` — the authoritative deterministic validator, returning structured JSON (see `scripts/README.md` for design pattern and example). Required.
+- `evals/` — `evals.json` plus fixtures with seeded defects, graded on the first attempt. Required.
 
 ## Template Directory Structure
 
@@ -264,10 +266,10 @@ The SKILL.md stays under 500 lines. Domain-specific detail lives in reference fi
 │   ├── orchestrator.md             # Role → responsibilities → competencies (full picture)
 │   ├── fixer.md                # Role → responsibilities → competencies (fix report + constraints)
 │   └── optimizer.md            # Role → responsibilities → competencies (domain + context only)
-├── scripts/                    # Bundled validation scripts returning structured JSON
+├── scripts/                    # Authoritative deterministic validator, structured JSON, exit codes 0/1/2
 │   └── (domain-specific)
 ├── references/                 # Domain knowledge loaded on demand
 │   └── (domain-specific)
-└── evals/                      # Test cases per skill-creator framework
+└── evals/                      # Seeded-defect fixtures and cases, graded on the first attempt
     └── evals.json
 ```

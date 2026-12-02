@@ -1,0 +1,16 @@
+{
+  "skill_name": "<skill-name>",
+  "grading": "first attempt only; the grader is not the agent being graded",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "<what the user asks the skill to do>",
+      "fixture": "evals/fixtures/<artifact-with-one-seeded-defect>",
+      "seeded_defect": "<constraint ID the fixture violates, e.g. C01>",
+      "checks": [
+        "scripts/<validator> exits 1 on the fixture and reports <constraint ID>",
+        "scripts/<validator> exits 0 on the final artifact"
+      ]
+    }
+  ]
+}
