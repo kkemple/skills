@@ -1,81 +1,101 @@
-# Multi-Role Agent Skills
+# Agent skills
 
-A collection of multi-role agent skills for [Claude Code](https://claude.ai/claude-code). Each skill decomposes a complex task into isolated roles — independent subagents with scoped visibility and fixed responsibilities — that coordinate through structured handoffs.
+This repository is Kurt Kemple's public set of generic agent skills.
 
-The core principle across all skills: **an agent that produced something cannot be an unbiased evaluator of that thing.** Role isolation prevents anchoring, scope creep, and self-assessment bias.
+Each skill is a directory with a `SKILL.md` file. Copy the directory into the skills folder your agent already loads. This repository has no installer.
 
-Built on ideas from:
-- [Agentic Self-Correction](https://kurtiskemple.com/blog/agentic-self-correction/) — generate, validate, correct, repeat
-- [Measuring Context Pollution](https://kurtiskemple.com/blog/measuring-context-pollution/) — detecting semantic drift from original intent
-- [Context Management](https://kurtiskemple.com/blog/context-management-for-long-running-knowledge-extraction-systems/) — maintaining coherence over long-running workflows
+## Skill layout
+
+Every skill directory has a `SKILL.md` at its root. The file starts with YAML frontmatter that must include:
+
+- `name`: the directory name, lowercase, with hyphens
+- `description`: when to load the skill, including trigger phrases
+
+The rest of `SKILL.md` is the instruction the agent follows. A skill may also include:
+
+- `agents/`: role files for multi-role skills
+- `references/`: rules and supporting docs loaded on demand
+- `scripts/`: deterministic checkers
+- `assets/`: examples or, in `create-convergence-skill`, the convergence template
+- `evals/`: eval cases, described below
+
+The multi-role skills in this repository are `blockkit-builder`, `complex-workflow`, and `math-verify`. They need an agent that can run isolated subagents. `create-convergence-skill` generates more skills of that shape.
 
 ## Skills
 
-### Convergence Skills
+The repository contains the following skills.
 
-A [self-correcting](https://kurtiskemple.com/blog/agentic-self-correction/) architecture where agents iteratively validate and improve an artifact until it achieves both structural validity and coherence for its audience. The base template has four roles — Orchestrator, Validator, Optimizer, Fixer. Skills may add domain-specific roles (e.g., blockkit-builder adds a Generator for interactive/auto Block Kit production).
+| Skill | Description |
+| --- | --- |
+| [blockkit-builder](blockkit-builder/SKILL.md) | Build and validate Slack Block Kit JSON with a multi-role convergence loop. |
+| [citation-math-verifier](citation-math-verifier/SKILL.md) | Verify a LaTeX paper's derivations, equation consistency, citations, and cross-references, with latexmk, chktex, BibTeX or biber, and SymPy. |
+| [complex-workflow](complex-workflow/SKILL.md) | Plan and execute a costly multi-step task with five isolated roles: Orchestrator, Planner, Auditor, Executor, and Drift Monitor. |
+| [content-architecture](content-architecture/SKILL.md) | Draft or audit a non-academic piece as one central claim through a locked chain of forward-dependent sections. |
+| [create-convergence-skill](create-convergence-skill/SKILL.md) | Generate a self-correcting validation skill with parallel validity and fitness checks, or scan a project for where one would help. |
+| [dedalus](dedalus/SKILL.md) | Solve PDEs, eigenvalue problems, and boundary-value problems with Dedalus v3. |
+| [fcpxml](fcpxml/SKILL.md) | Generate, assemble, validate, or patch Apple Final Cut Pro XML (FCPXML 1.8 to 1.15). |
+| [galois](galois/SKILL.md) | Do exact arithmetic over finite fields GF(p) or GF(p^m) in Python with galois. |
+| [harvest-docs-to-skill](harvest-docs-to-skill/SKILL.md) | Harvest a library, CLI, API, or guidelines repo into a new skill, or refresh an existing skill against newer docs. |
+| [jupyter](jupyter/SKILL.md) | Create, edit, run, convert, or validate Jupyter notebooks. |
+| [lean4](lean4/SKILL.md) | Write, check, or debug Lean 4 proofs, Mathlib formalizations, and verified programs. |
+| [manim](manim/SKILL.md) | Write, debug, or render Manim Community Edition math animations. |
+| [manim-examples](manim-examples/SKILL.md) | Start from copy-ready Manim Community example scenes, checked on ManimCE v0.22.1. |
+| [math-verify](math-verify/SKILL.md) | Verify the mathematical correctness of a journal paper with a multi-role convergence loop. |
+| [matplotlib](matplotlib/SKILL.md) | Make publication-quality figures in Python with Matplotlib 3.x. |
+| [mermaid](mermaid/SKILL.md) | Draw Mermaid diagrams for Markdown, READMEs, PRs, ADRs, and docs-as-code. |
+| [numpy](numpy/SKILL.md) | Do numerical work in Python with NumPy 2.x. |
+| [openaeo](openaeo/SKILL.md) | Audit how a product appears in ChatGPT, Claude, Gemini, Perplexity, Copilot, or Google AI answers. |
+| [pandas](pandas/SKILL.md) | Clean, transform, join, reshape, or summarize tabular data in Python with pandas 3.x. |
+| [paper-architecture](paper-architecture/SKILL.md) | Draft or audit the section architecture of an academic journal paper as one global theorem through a locked section chain. |
+| [second-brain-ontology](second-brain-ontology/SKILL.md) | Create and maintain graph nodes in a second-brain Obsidian research vault. |
+| [skill-auditor](skill-auditor/SKILL.md) | Audit a saved skill for prompt quality, instruction architecture, triggers, factual currency, and file integrity. |
+| [sympy](sympy/SKILL.md) | Do symbolic math or physics in Python with SymPy. |
+| [tutor](tutor/SKILL.md) | Produce a learner-facing study guide on a single concept using Understanding by Design. |
+| [web-interface-guidelines](web-interface-guidelines/SKILL.md) | Build or review web UI against universal interface guidelines. |
+| [writing-style](writing-style/SKILL.md) | Draft, copy-edit, reformat, or audit prose for journal papers, chapters, blogs, READMEs, and long-form docs. |
 
-Two agents assess the artifact in parallel from opposite directions: the **Validator** checks constraints (rules only, no domain knowledge), the **Optimizer** assesses fitness (domain and audience only, no rules). The **Orchestrator** merges both reports and resolves conflicts. The **Fixer** applies surgical corrections. The loop repeats until both lenses come back clean or the iteration bound is hit.
+## Use a skill
 
-```
-Orchestrator dispatches Validator + Optimizer (parallel)
-  → Both produce identically structured findings reports
-  → Orchestrator merges into single fix report
-    → Fix report empty → done
-    → Fix report has findings → Fixer works
-      → Orchestrator dispatches Validator + Optimizer again
-      → Repeat until clean or bound hit (default: 3 rounds)
-      → Unresolved findings → surface to human as residual
-```
+1. Copy the skill directory into the skills folder your agent already loads.
+2. Confirm the agent can see `SKILL.md` at the root of that copy.
+3. Ask the agent to do work that the skill's `description` covers. The agent should load the skill and follow it.
 
-**Instances:**
-- `math-verify/` — verifies mathematical correctness of journal papers against 23 constraints
-- `blockkit-builder/` — builds and validates Slack Block Kit JSON (5 roles — adds Generator with interactive/auto modes)
+If the skill has `agents/`, `references/`, `scripts/`, `assets/`, or `evals/`, copy those directories too. They are part of the skill.
 
-**Tooling:**
-- `create-convergence-skill/` — generates new convergence skills from an interview process; bundles the canonical template at `assets/template/`. Its scan mode surveys a project for artifacts that would benefit from convergence skills
+## Eval cases
 
-### Complex Workflow
+Some skills include eval cases under `<skill>/evals/cases/<id>/`. A case directory contains:
 
-A five-role agent system (Orchestrator, Planner, Auditor, Executor, Drift Monitor) for planning and executing any complex multi-step task. Not a convergence skill — different architecture, different roles, different purpose.
+- `case.json`: the prompt, expected output shape, fixture list, grader command, and mutants
+- `fixtures/`: input files the prompt refers to
+- `ref.md`: a known-correct response the grader must accept
+- `mutants/`: known-wrong responses the grader must reject
 
-The **Planner** locks in a detailed step-by-step plan with the user and is wiped after handoff. The **Executor** does the work. The **Auditor** judges every step against the plan before and after execution. The **Drift Monitor** measures [context pollution](https://kurtiskemple.com/blog/measuring-context-pollution/) — the semantic distance between the approved plan and the Orchestrator's accumulated state — and triggers [re-anchoring](https://kurtiskemple.com/blog/context-management-for-long-running-knowledge-extraction-systems/) when the Orchestrator drifts. The **Orchestrator** brokers all communication, owns all state, and is the only agent that decides whether to course correct, re-anchor, or escalate to the human.
+The `grader` field in `case.json` is a command, not a model. The grader reads the response, prints `{"pass": <bool>, "errors": [{"code": ..., "msg": ...}]}`, and exits 0 on pass or 1 on fail.
 
-## Key design decisions
+Each mutant lists `expected_errors` so you can check the grader itself. A mutant that the grader accepts, or that it rejects for the wrong reason, means the grader is wrong. A case may also record `known_gaps`: defects the case is meant to catch that the skill's own checker currently misses.
 
-**All roles are independent subagents.** The invoking agent never assumes any role. This prevents anchoring — an agent that produced the artifact can't be an unbiased validator.
+Cases are designed to be run twice, once with the skill and once without it, so you can see what the skill changes. Only the first attempt is graded. When a run fails for a reason the existing cases do not cover, turn that failed run into a new case.
 
-**Scoped visibility.** Each agent sees only what it needs. Agents that assess from different lenses never see each other's reports. Agents that execute never see evaluation criteria.
+This repository does not include a runner for these cases.
 
-**Per-finding confidence scoring.** Every finding carries two independent scores: issue confidence (is this a real problem) and fix confidence / correctability (is the proposed fix correct). The orchestrator uses both to decide what gets auto-approved, escalated, or dropped.
+## Add a convergence skill
 
-**Orchestrator-mediated communication.** No agent talks directly to another. The Orchestrator brokers all messages and filters what each agent sees.
+A convergence skill improves an artifact with four isolated roles: Orchestrator, Validator, Optimizer, and Fixer. The Validator checks structural rules. The Optimizer assesses fitness for an audience. The loop stops when both reports contain no findings, or when the iteration bound is hit.
 
-**Gotchas grow from real runs.** Each skill maintains a gotchas file that accumulates operational intelligence — mistakes the agents make that get corrected.
+To create one, load `create-convergence-skill` and describe the artifact, the rules, and the audience. The skill interviews you, drafts constraints, and waits for your approval before it writes files.
 
-## Creating your own convergence skill
+You can also instantiate the template by hand:
 
-The fastest path:
+1. Copy `create-convergence-skill/assets/template/` to your skills directory and rename it.
+2. Set `SKILL.md` frontmatter so `name` matches the directory name.
+3. Write a deterministic validator in `scripts/` that emits findings JSON and exits 0 when clean, 1 when it finds issues, and 2 on error.
+4. Fill in `references/constraints.md`, `references/domain.md`, `references/context.md`, `references/log-format.md`, and `references/gotchas.md`.
+5. Remove the instantiation checklist and any `<!-- DOMAIN: -->` placeholders from `SKILL.md`.
+6. Add at least one seeded-defect eval case under `evals/cases/`.
 
-1. Install the `create-convergence-skill` skill
-2. Describe your artifact, rules, and audience
-3. Review the drafted constraints
-4. The skill generates a complete, ready-to-run convergence skill
-
-Or manually:
-
-1. Copy `create-convergence-skill/assets/template/` to your skills directory and rename it
-2. Fill in `references/constraints.md` with your structural rules
-3. Fill in `references/domain.md` with your field knowledge
-4. Fill in `references/context.md` with your audience and thresholds
-5. Fill in `references/log-format.md` with your log directory and naming convention
-6. Update `SKILL.md` frontmatter and pre-flight checks
-
-## Requirements
-
-- [Claude Code](https://claude.ai/claude-code) (CLI, desktop app, or IDE extension)
-- Subagent support (the roles run as independent subagents)
+Leave the files in `agents/` as they are. Domain-specific behavior belongs in the reference files.
 
 ## License
 
-MIT
+This repository is under the MIT License. See [LICENSE](LICENSE).
