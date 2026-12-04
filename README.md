@@ -51,6 +51,7 @@ The repository contains the following skills.
 | [skill-auditor](skill-auditor/SKILL.md) | Audit a saved skill for prompt quality, instruction architecture, triggers, factual currency, and file integrity. |
 | [sympy](sympy/SKILL.md) | Do symbolic math or physics in Python with SymPy. |
 | [tutor](tutor/SKILL.md) | Produce a learner-facing study guide on a single concept using Understanding by Design. |
+| [unstructured-text-audit](unstructured-text-audit/SKILL.md) | Replace a repo's agent-facing prose with code, lints, types, and tests, then prove with a blinded ablation eval which remaining text earns its context window. |
 | [web-interface-guidelines](web-interface-guidelines/SKILL.md) | Build or review web UI against universal interface guidelines. |
 | [writing-style](writing-style/SKILL.md) | Draft, copy-edit, reformat, or audit prose for journal papers, chapters, blogs, READMEs, and long-form docs. |
 
