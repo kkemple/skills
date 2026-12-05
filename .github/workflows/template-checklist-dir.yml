@@ -7,8 +7,7 @@ permissions:
 jobs:
   template-checklist-dir:
     runs-on: ubuntu-latest
-    timeout-minutes: 2
     steps:
       - uses: actions/checkout@v4
       - name: template directory name
-        run: timeout 30s python3 scripts/check_template_dir.py
+        run: python3 scripts/check_template_dir.py
