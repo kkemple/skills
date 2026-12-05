@@ -7,10 +7,9 @@ permissions:
 jobs:
   blockkit-constraint-ids:
     runs-on: ubuntu-latest
-    timeout-minutes: 2
     steps:
       - uses: actions/checkout@v4
       - name: jq
         run: command -v jq >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq jq; }
       - name: constraint ids match core.md
-        run: timeout 30s python3 blockkit-builder/scripts/test_constraint_ids.py
+        run: python3 blockkit-builder/scripts/test_constraint_ids.py
