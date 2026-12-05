@@ -1,0 +1,13 @@
+name: template-checklist-dir
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  template-checklist-dir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: template directory name
+        run: python3 scripts/check_template_dir.py

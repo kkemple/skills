@@ -1,5 +1,5 @@
 ---
-name: _template-orchestrated-multi-role-adherence-coherence-convergence
+name: template
 description: "Template for orchestrated multi-role adherence-coherence convergence. Copy and customize for a specific domain before use. This template implements a self-correcting architecture where an orchestrator orchestrates parallel validator (adherence) and optimizer (coherence) passes, merges their reports, and dispatches a fixer until the artifact converges or residual surfaces to the human."
 ---
 
@@ -9,7 +9,7 @@ Copy this template directory, rename it, and fill in the domain-specific content
 
 ## Instantiation Checklist
 
-- [ ] Rename directory from `_template-orchestrated-multi-role-adherence-coherence-convergence` to your skill name
+- [ ] Rename directory from `template` to your skill name
 - [ ] Update `name` and `description` in SKILL.md frontmatter
 - [ ] Fill in `references/constraints.md` — hard-reject and scored constraints for the domain
 - [ ] Fill in `references/domain.md` — field knowledge, quality signals, norms
