@@ -9,7 +9,7 @@ Copy this template directory, rename it, and fill in the domain-specific content
 
 ## Instantiation Checklist
 
-- [ ] Rename directory from `_template-orchestrated-multi-role-adherence-coherence-convergence` to your skill name
+- [ ] Rename directory from `template` to your skill name
 - [ ] Update `name` and `description` in SKILL.md frontmatter
 - [ ] Fill in `references/constraints.md` — hard-reject and scored constraints for the domain
 - [ ] Fill in `references/domain.md` — field knowledge, quality signals, norms
