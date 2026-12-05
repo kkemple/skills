@@ -91,14 +91,12 @@ if ! jq empty "$FILE" 2>/dev/null; then
   exit 1
 fi
 
-# C01: blocks array (core.md C01 is valid JSON with a blocks array)
 HAS_BLOCKS=$(jq 'if type == "object" and (.blocks | type) == "array" then true else false end' "$FILE")
 if [[ "$HAS_BLOCKS" != "true" ]]; then
   add_finding "S002" "C01" "JSON does not contain a top-level blocks array" "Expected .blocks to be an array"
 fi
 echo "  C01: valid JSON with blocks array" >&2
 
-# C02: Every block has a type field (only if blocks array exists)
 if [[ "$HAS_BLOCKS" == "true" ]]; then
   MISSING_TYPE=$(jq '[.blocks | to_entries[] | select(.value.type == null) | .key] | length' "$FILE")
   if [[ "$MISSING_TYPE" -gt 0 ]]; then

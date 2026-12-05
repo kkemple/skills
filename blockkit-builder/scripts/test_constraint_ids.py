@@ -1,6 +1,3 @@
-#!/usr/bin/env python3
-"""Fail when validate-json.sh emits a constraint id that is not the heading in core.md."""
-
 import json
 import os
 import re
