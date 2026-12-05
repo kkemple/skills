@@ -1,5 +1,5 @@
 ---
-name: _template-orchestrated-multi-role-adherence-coherence-convergence
+name: template
 description: "Template for orchestrated multi-role adherence-coherence convergence. Copy and customize for a specific domain before use. This template implements a self-correcting architecture where an orchestrator orchestrates parallel validator (adherence) and optimizer (coherence) passes, merges their reports, and dispatches a fixer until the artifact converges or residual surfaces to the human."
 ---
 
