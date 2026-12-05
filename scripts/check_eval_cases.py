@@ -1,6 +1,3 @@
-#!/usr/bin/env python3
-"""Fail when an evals/cases/<id>/ directory is missing a file README requires."""
-
 import sys
 from pathlib import Path
 
