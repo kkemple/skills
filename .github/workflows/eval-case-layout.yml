@@ -1,0 +1,14 @@
+name: eval-case-layout
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  eval-case-layout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - name: eval case directories
+        run: timeout 30s python3 scripts/check_eval_cases.py
