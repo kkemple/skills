@@ -1,6 +1,3 @@
-#!/usr/bin/env python3
-"""Fail when a skill's name or rename-from line is not its directory."""
-
 import re
 import sys
 from pathlib import Path
