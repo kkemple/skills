@@ -26,16 +26,19 @@ Flags:
   --file <path>   Path to the Block Kit JSON file (required)
   --help          Show this help message
 
-Checks performed:
-  C01: File contains valid, parseable JSON
-  C02: JSON contains a top-level "blocks" array
-  C03: Every block in the array has a "type" field
-  C04: Block count does not exceed 100 (surface-specific 50-block message limit requires surface context)
-  Core C05/C07: block_id and action_id do not exceed 255 characters
-  Core C06: block_id values are unique within the payload
-  [Block:Section] C02: has text or fields; C03: text is 1-3000 characters;
-                  C05: at most 10 fields; C06: each field at most 2000 characters
-  [Block:Header]  C04: text does not exceed 150 characters
+Checks performed (ids are the headings in references/constraints/core.md):
+  C01: Valid JSON with blocks array
+  C02: Every block must have a type field
+  C04: Modals and Home tabs — max 100 blocks
+  C05: block_id max length
+  C06: block_id uniqueness
+  C07: action_id max length
+  C03 (Messages — max 50 blocks) is not checked: the payload does not say which surface it is.
+  [Block:Section]C02: Text or fields required
+  [Block:Section]C03: Text length
+  [Block:Section]C05: Fields max items
+  [Block:Section]C06: Fields item max length
+  [Block:Header]C04: Text max length
 
 Exit codes:
   0  Clean — no structural issues
@@ -84,26 +87,25 @@ if ! jq empty "$FILE" 2>/dev/null; then
   # Can't check further if JSON is invalid
   TOTAL=$(echo "$FINDINGS" | jq 'length')
   jq -n --argjson findings "$FINDINGS" --argjson total "$TOTAL" \
-    '{"script": "validate-json", "findings": $findings, "summary": {"total": $total, "checked": "C01 (parse failed, skipped C02-C04)"}}'
+    '{"script": "validate-json", "findings": $findings, "summary": {"total": $total, "checked": "C01 (not valid JSON; remaining checks skipped)"}}'
   exit 1
 fi
-echo "  C01: Valid JSON ✓" >&2
 
-# C02: blocks array exists
+# C01: blocks array (core.md C01 is valid JSON with a blocks array)
 HAS_BLOCKS=$(jq 'if type == "object" and (.blocks | type) == "array" then true else false end' "$FILE")
 if [[ "$HAS_BLOCKS" != "true" ]]; then
-  add_finding "S002" "C02" "JSON does not contain a top-level blocks array" "Expected .blocks to be an array"
+  add_finding "S002" "C01" "JSON does not contain a top-level blocks array" "Expected .blocks to be an array"
 fi
-echo "  C02: blocks array check done" >&2
+echo "  C01: valid JSON with blocks array" >&2
 
-# C03: Every block has a type field (only if blocks array exists)
+# C02: Every block has a type field (only if blocks array exists)
 if [[ "$HAS_BLOCKS" == "true" ]]; then
   MISSING_TYPE=$(jq '[.blocks | to_entries[] | select(.value.type == null) | .key] | length' "$FILE")
   if [[ "$MISSING_TYPE" -gt 0 ]]; then
     INDICES=$(jq -r '[.blocks | to_entries[] | select(.value.type == null) | .key] | join(", ")' "$FILE")
-    add_finding "S003" "C03" "Block(s) missing type field" "Blocks at indices [$INDICES] have no type field"
+    add_finding "S003" "C02" "Block(s) missing type field" "Blocks at indices [$INDICES] have no type field"
   fi
-  echo "  C03: type field check done" >&2
+  echo "  C02: type field check done" >&2
 
   # C04: Block count
   BLOCK_COUNT=$(jq '.blocks | length' "$FILE")
@@ -144,7 +146,7 @@ fi
 TOTAL=$(echo "$FINDINGS" | jq 'length')
 
 jq -n --argjson findings "$FINDINGS" --argjson total "$TOTAL" \
-  '{"script": "validate-json", "findings": $findings, "summary": {"total": $total, "checked": "C01 (valid JSON), C02 (blocks array), C03 (type fields), C04 (block count), core C05-C07 (block_id/action_id), section C02/C03/C05/C06, header C04"}}'
+  '{"script": "validate-json", "findings": $findings, "summary": {"total": $total, "checked": "C01 (valid JSON with blocks array), C02 (type field), C04 (block count max 100), C05-C07 (block_id/action_id), section C02/C03/C05/C06, header C04"}}'
 
 if [[ "$TOTAL" -gt 0 ]]; then
   exit 1
