@@ -7,7 +7,7 @@
   "main.tex",
   "refs.bib"
  ],
- "grader": "python3 {harness}/graders/findings.py --response {response}",
+ "grader": "python3 ../../grade.py --response {response} --required wrong_derivative@eq:deriv",
  "synthetic": true,
  "mutants": [
   {

@@ -7,7 +7,7 @@
   "main.tex",
   "refs.bib"
  ],
- "grader": "python3 {harness}/graders/findings.py --response {response}",
+ "grader": "python3 ../../grade.py --response {response}",
  "synthetic": true,
  "known_gaps": [
   "control: the files have no defect. a pass means no findings; any finding is a false positive. guards against always-flag behavior."
