@@ -226,7 +226,7 @@ Format from extension or `rcParams['savefig.format']` (default `'png'`). `dpi='f
 
 ### Backends
 
-Interactive: `QtAgg`, `TkAgg`, `macosx`, `WebAgg`. Non-interactive: `Agg` (PNG), `PDF`, `SVG`, `PS`, `PGF`. Set via `MPLBACKEND` env var or `matplotlib.use('Agg')` before any figure creation. On a headless Linux box, use `MPLBACKEND=Agg` and save files; `plt.show()` does nothing useful there. `plt.ion()` / `plt.ioff()` control interactive mode (auto-display vs. accumulate).
+Interactive: `QtAgg`, `TkAgg`, `macosx`, `WebAgg`. Non-interactive: `Agg` (PNG), `PDF`, `SVG`, `PS`, `PGF`. Set via `MPLBACKEND` env var or `matplotlib.use('Agg')` before any figure creation. On a headless Linux machine, use `MPLBACKEND=Agg` and save files; `plt.show()` does nothing useful there. `plt.ion()` / `plt.ioff()` control interactive mode (auto-display vs. accumulate).
 
 ---
 
@@ -301,7 +301,7 @@ Interactive: `QtAgg`, `TkAgg`, `macosx`, `WebAgg`. Non-interactive: `Agg` (PNG),
 | tick formatter output | Check worst-case labels: 0, negative, large, small, NaN |
 | `constrained_layout` | Set a distinct `facecolor` on each Axes to see boundaries |
 | Deprecated API use | Run once with `warnings.simplefilter('error', mpl.MatplotlibDeprecationWarning)` and fix whatever raises |
-| Final output | Open the saved PNG/PDF and look at it (labels clipped? legend covering data? colorbar range right?). On the box, `Read` the PNG |
+| Final output | Open the saved PNG/PDF and look at it (labels clipped? legend covering data? colorbar range right?). If your environment can open images, `Read` the PNG |
 
 ---
 

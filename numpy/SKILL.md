@@ -13,7 +13,7 @@ description: >-
 ---
 # NumPy 2.x as Numerical Foundation
 
-Checked against NumPy 2.5.5, the current release as of Nov 2026. The snippets were run on the box.
+Checked against NumPy 2.5.5, the current release as of Nov 2026. The snippets were run and checked before inclusion.
 
 ## When to Use
 

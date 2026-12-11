@@ -43,7 +43,7 @@ Do **not** load for unstructured meshes, finite-volume methods, or problems need
 
 ---
 
-## Install on the Box
+## Install
 
 The docs recommend conda; pip works when the C stack is present first. Tested recipe:
 

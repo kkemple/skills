@@ -26,7 +26,7 @@ Use this when someone asks how they show up in ChatGPT or AI search, why AI reco
 
 ## Setup
 
-1. Clone the official repo if it is not already on the box, into a working directory (specified by the user or inferred from the environment). Call the clone `$OPENAEO` and record the SHA you are using:
+1. Clone the official repo if it is not already in your environment, into a working directory (specified by the user or inferred from the environment). Call the clone `$OPENAEO` and record the SHA you are using:
 
 ```bash
 git clone --depth 1 https://github.com/wespreadjam/openaeo.git "$OPENAEO"
@@ -84,7 +84,7 @@ Fill `aeo/brand.json`:
 }
 ```
 
-Read the homepage, pricing page and docs (WebFetch or `curl`; use the box browser only if those come back empty or the page is JavaScript-rendered) for anything the user didn't give you. List 3 to 6 competitors from the site's own comparison pages, a web search for "<category> alternatives", or the user. If another company or product shares the brand's name, add it to `not_confused_with` with its domain or a few words that only describe it (`terms`); the scorer skips a mention of the brand in a sentence that contains them. A competitor can be just its domain, or `{"domain", "aliases"}` when answers call it something else. `market` is a country (US, UK, DE, FR, ES, BR, ...). Write your assumptions at the top of the report so the user can correct them; don't stop to ask unless there is no website.
+Read the homepage, pricing page and docs (WebFetch or `curl`; use a browser only if those come back empty or the page is JavaScript-rendered) for anything the user didn't give you. List 3 to 6 competitors from the site's own comparison pages, a web search for "<category> alternatives", or the user. If another company or product shares the brand's name, add it to `not_confused_with` with its domain or a few words that only describe it (`terms`); the scorer skips a mention of the brand in a sentence that contains them. A competitor can be just its domain, or `{"domain", "aliases"}` when answers call it something else. `market` is a country (US, UK, DE, FR, ES, BR, ...). Write your assumptions at the top of the report so the user can correct them; don't stop to ask unless there is no website.
 
 ### Step 1: Build the prompt set
 
@@ -161,7 +161,7 @@ Collecting 2 engines × 20 prompts takes about an hour by hand. Say so plainly; 
 
 **Do not fill `aeo/answers/claude/` or any other engine folder with answers you wrote.** If the user also has Claude Code, they can run each prompt from an empty temp folder (`cd "$(mktemp -d)" && claude -p "<prompt> Answer as you would for a user asking this. Search the web if you would normally. End with the URLs you used."`) and paste the replies into `aeo/answers/claude/<id>.md`. Label that engine "Claude (agent + web search)": it's close to, but not the same as, claude.ai. If a reply contains text that isn't part of an answer (notes about its own setup or instructions), delete that text and add a line saying what you removed.
 
-**Optional: collect in the box browser**, only if the user asks you to do it. Use a temporary or logged-out session where the site offers one. If a login wall, captcha, or 2FA page appears, stop and ask before signing in. Save each answer word for word, with its links, to the same `aeo/answers/<engine>/<id>.md` paths. Label the environment in the report (box browser, date, logged in or out, and country if known). This is still one sample from this environment, not a substitute for the user's own country or account.
+**Optional: collect in a browser**, only if the user asks you to do it. Use a temporary or logged-out session where the site offers one. If a login wall, captcha, or 2FA page appears, stop and ask before signing in. Save each answer word for word, with its links, to the same `aeo/answers/<engine>/<id>.md` paths. Label the environment in the report (browser, date, logged in or out, and country if known). This is still one sample from this environment, not a substitute for the user's own country or account.
 
 **Grok is not one of the official scored engines.** If the user wants it, have them paste answers from a fresh grok.com chat into `aeo/answers/grok/`, and label that column as an extra engine, not a replacement for the six above. Do not use this agent's own replies as Grok samples.
 
@@ -390,4 +390,4 @@ Only if the user asks about Jam or wants it set up, follow `$OPENAEO/skills/open
 
 ## Source and version
 
-Harvested 30 Nov 2026 from the OpenAEO announcement by @spreadjam (Jam), https://x.com/spreadjam/status/2127504549909078019 and the skill link https://x.com/spreadjam/status/2127505063266676954, plus the official repo at commit `46a49570208f69c60122df8e34150f139c1826ec` (plugin 1.2.1). Official skill tests (`python3 -I skills/openaeo/scripts/tests/test_scripts.py`) passed on this box for `site_check.py`, `score_answers.py` and `jam_handoff.py`. If the repo moves, follow the official `skills/openaeo/SKILL.md` and this skill's Grok Bot collection rules (paste pack or box browser; never answer discovery prompts yourself).
+Harvested 30 Nov 2026 from the OpenAEO announcement by @spreadjam (Jam), https://x.com/spreadjam/status/2127504549909078019 and the skill link https://x.com/spreadjam/status/2127505063266676954, plus the official repo at commit `46a49570208f69c60122df8e34150f139c1826ec` (plugin 1.2.1). Official skill tests (`python3 -I skills/openaeo/scripts/tests/test_scripts.py`) passed when this skill was checked, for `site_check.py`, `score_answers.py` and `jam_handoff.py`. If the repo moves, follow the official `skills/openaeo/SKILL.md` and this skill's collection rules (paste pack or browser; never answer discovery prompts yourself).

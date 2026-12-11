@@ -18,7 +18,7 @@ description: >-
 
 Checked against Lean 4.36.0 (stable as of Nov 2026); Mathlib `master` tracks the next release candidate. Lean moves fast — names in core and Mathlib get renamed between monthly releases, so trust the compiler over this file when they disagree.
 
-## Setup on the box
+## Setup
 
 ```bash
 curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain stable

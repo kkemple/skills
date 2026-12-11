@@ -12,7 +12,7 @@ description: >-
 ---
 # SymPy as a Structure Manipulation Engine
 
-Checked against SymPy 1.14.0, the current release as of Nov 2026. Install with `pip install sympy`; the snippets were run on the box.
+Checked against SymPy 1.14.0, the current release as of Nov 2026. Install with `pip install sympy`; the snippets were run and checked before inclusion.
 
 ## When to Use
 

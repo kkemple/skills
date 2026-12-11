@@ -19,10 +19,10 @@ This skill defines the ontology and file format for the `second-brain` vault. Us
 
 ## Where the vault lives
 
-The vault is a folder of Markdown files on the owner's own computer, not on the box. Find it before touching anything:
+The vault is a folder of Markdown files on the owner's own computer. Find it before touching anything:
 
-- Call ListMachines, then use Read and Shell with that machine's `machineId` to locate the vault (look for the folder holding `domains/`, `structures/`, `mechanics/`, and `.obsidian/`) and to read nodes.
-- For bulk retrieval or validation, copy the vault to the box with CopyToBox and work on the copy.
+- Use the file tools available for the owner's computer to locate the vault (look for the folder holding `domains/`, `structures/`, `mechanics/`, and `.obsidian/`) and to read nodes.
+- For bulk retrieval or validation, copy the vault to a working directory (specified by the user or inferred from the environment) and work on the copy.
 - Write to the vault on the owner's computer only when the owner asked for that ingestion, edit, or migration. Re-read each written file afterward. Obsidian picks up file changes on its own.
 - If no registered computer holds the vault, ask the owner to attach the files or name where the vault lives.
 
@@ -379,7 +379,7 @@ After migration, body prose should contain content only: no inline metadata bloc
 
 ## Validation
 
-Run this checker on a vault copy on the box (or with Shell on the owner's computer) after every ingestion, curation pass, or migration. It needs only Python 3 and PyYAML (`uv pip install pyyaml`), and reports every node that breaks the rules above.
+Run this checker on a working copy of the vault (specified or inferred), or directly on the owner's computer, after every ingestion, curation pass, or migration. It needs only Python 3 and PyYAML (`uv pip install pyyaml`), and reports every node that breaks the rules above.
 
 ```python
 import re, sys, pathlib, yaml

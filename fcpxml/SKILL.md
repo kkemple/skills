@@ -346,7 +346,7 @@ Build with `xml.etree.ElementTree` (or `lxml`) instead of string templates, so e
 ## Pitfalls
 
 - **`src` on `<asset>`** — not in the DTD; put it on `<media-rep>`. Every asset needs at least one `<media-rep>`.
-- **Absolute, percent-encoded `file://` URLs** — relative paths and raw spaces break import. Paths must exist on the Mac that imports the file (generate with the user's real paths, not the Linux box's).
+- **Absolute, percent-encoded `file://` URLs** — relative paths and raw spaces break import. Paths must exist on the Mac that imports the file (generate with the user's real paths on that Mac, not paths from the machine where you generate the file).
 - **Spine offsets must be contiguous** — next `offset` = previous `offset + duration`. Overlapping or gapped offsets get re-laid out or rejected; use `<gap>` for intentional space.
 - **Transitions take no spine time** — center the transition `offset` on the cut (`cut - duration/2`); don't pull the next clip earlier. Leave media handles.
 - **Child times are in the parent's source time** — connected clips, titles inside clips, and markers use the parent's `start` as their origin, not the timeline.

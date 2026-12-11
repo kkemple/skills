@@ -79,7 +79,7 @@ Assess the overall prompt architecture:
 * **Phase coherence**: Does each phase have a clear entry condition, a clear exit condition, and a clear handoff to the next phase?
 * **Output format prescription**: Is the output format specified precisely enough that two independent runs produce structurally identical outputs?
 * **Fallback coverage**: Does the skill say what to do when data is unavailable, a tool fails, or the input is ambiguous? Missing fallbacks produce silent failures.
-* **Factual currency** (reference skills for a library, CLI, or service): Are versions pinned and named? Spot-check the two or three highest-traffic API claims against current docs, or run them on the box when that is cheap. Stale API claims are HIGH: they produce wrong code on first run.
+* **Factual currency** (reference skills for a library, CLI, or service): Are versions pinned and named? Spot-check the two or three highest-traffic API claims against current docs, or run them in your environment when that is cheap. Stale API claims are HIGH: they produce wrong code on first run.
 
 ### Phase 6 — Produce the Report Card
 
