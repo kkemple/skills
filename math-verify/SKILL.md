@@ -241,7 +241,7 @@ The SKILL.md stays under 500 lines. Domain-specific detail lives in reference fi
 
 ### Other
 
-- Deterministic checks (compile, chktex, bibliography keys, cross-references, SymPy asserts) live in the sibling `citation-math-verifier` skill. Run it first; its findings are script-verified and outrank the validator's reading. This skill ships no scripts or evals of its own.
+- Deterministic checks (compile, chktex, bibliography keys, cross-references, SymPy asserts) live in the sibling `citation-math-verifier` skill. Run it first; its findings are script-verified and outrank the validator's reading. This skill ships no scripts of its own. Its eval cases are under `evals/cases/`.
 
 ## Template Directory Structure
 

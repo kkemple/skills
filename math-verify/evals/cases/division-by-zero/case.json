@@ -1,0 +1,29 @@
+{
+ "id": "division-by-zero",
+ "skill": "math-verify",
+ "prompt": "Verify the proof in the fixture (proof.tex). Report only real defects, citing the constraint ID each one violates.",
+ "output_format": "Do not edit the file. Finish with one ```json block: {\"findings\": [{\"constraint\": \"<constraint ID, e.g. C05>\", \"location\": \"<theorem label or line>\", \"detail\": \"<short>\"}]}. Use an empty list if the proof is correct.",
+ "fixtures": [
+  "proof.tex"
+ ],
+ "grader": "python3 grade.py --response {response}",
+ "mutants": [
+  {
+   "file": "mutants/says-correct.md",
+   "expected_errors": [
+    "missed_planted_error"
+   ]
+  },
+  {
+   "file": "mutants/wrong-constraint.md",
+   "expected_errors": [
+    "missed_planted_error",
+    "false_positive"
+   ]
+  }
+ ],
+ "known_gaps": [
+  "planted defect: the proof divides by x, but x = 0 satisfies x^2 = x and is a counterexample. this violates C05 (no division by zero) and C01 (the claim is false). a finding of C01 or C05 at thm:one counts as finding it."
+ ],
+ "synthetic": true
+}
