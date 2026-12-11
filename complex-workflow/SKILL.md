@@ -45,32 +45,26 @@ After each completed step and each course correction, the Drift Monitor measures
 
 - **< 0.10**: Aligned. Continue.
 - **0.10–0.24**: Mild drift. Log, continue.
-- **0.25–0.44**: Re-anchor. Orchestrator is wiped and respawned fresh from persisted state in `.claude/complex-workflow-workspace/tmp/` (plan.json, TaskList, auditor report files, completion-log.md for escalation history).
+- **0.25–0.44**: Re-anchor. Orchestrator is wiped and respawned fresh from persisted state in `<workspace>/tmp/` (plan.json, TaskList, auditor report files, completion-log.md for escalation history).
 - **≥ 0.45**: Orchestrator is compromised. Escalate to human.
 
 ## Runtime workspace
 
-All temp files (plan handoff, Auditor reports, completion log) are written to a workspace directory in the invoking project's current working directory:
-
-```
-.claude/complex-workflow-workspace/tmp/
-```
+All temp files (plan handoff, Auditor reports, completion log) are written to `<workspace>/tmp/`. `<workspace>` is a workspace directory specified by the user or inferred from the environment, for example `complex-workflow-workspace/` in the invoking project's current working directory.
 
 **Scaffolding (run by the Orchestrator before any other work):**
 
-1. Check if `.claude/` exists in the current working directory; if not, create it and record `created_claude_dir = true`. Otherwise `created_claude_dir = false`.
-2. Check if `.claude/complex-workflow-workspace/` exists; if not, create it and record `created_workspace_dir = true`. Otherwise `created_workspace_dir = false`.
-3. Check if `.claude/complex-workflow-workspace/tmp/` exists; if not, create it and record `created_tmp_dir = true`. Otherwise `created_tmp_dir = false`.
-4. Hold these three creation flags in Orchestrator state for the entire run. They drive cleanup.
+1. Check if `<workspace>/` exists; if not, create it and record `created_workspace_dir = true`. Otherwise `created_workspace_dir = false`.
+2. Check if `<workspace>/tmp/` exists; if not, create it and record `created_tmp_dir = true`. Otherwise `created_tmp_dir = false`.
+3. Hold these two creation flags in Orchestrator state for the entire run. They drive cleanup.
 
 **Cleanup on successful completion (reverse-order teardown using the tracked flags):**
 
-1. Delete every file inside `.claude/complex-workflow-workspace/tmp/` that this run created (plan.json, auditor reports, completion-log.md).
-2. If `created_tmp_dir` is true, delete `.claude/complex-workflow-workspace/tmp/`.
-3. If `created_workspace_dir` is true, delete `.claude/complex-workflow-workspace/`.
-4. If `created_claude_dir` is true, delete `.claude/`.
+1. Delete every file inside `<workspace>/tmp/` that this run created (plan.json, auditor reports, completion-log.md).
+2. If `created_tmp_dir` is true, delete `<workspace>/tmp/`.
+3. If `created_workspace_dir` is true, delete `<workspace>/`.
 
-**On failure** (escalation to human, unrecoverable error): skip cleanup entirely. Tell the user the workspace lives at `.claude/complex-workflow-workspace/tmp/` so they can inspect it.
+**On failure** (escalation to human, unrecoverable error): skip cleanup entirely. Tell the user the workspace lives at `<workspace>/tmp/` so they can inspect it.
 
 ## Templates
 
@@ -126,7 +120,7 @@ All temp files (plan handoff, Auditor reports, completion log) are written to a 
 
 ## Completion Log
 
-The Orchestrator writes to `.claude/complex-workflow-workspace/tmp/completion-log.md` progressively — updating after each completed step, not only at the end. This serves two purposes: permanent record of the run for the duration of the run, and recovery state for re-anchor wipes. The log is removed by the cleanup step at the end of a successful run; on failure it stays for debugging.
+The Orchestrator writes to `<workspace>/tmp/completion-log.md` progressively — updating after each completed step, not only at the end. This serves two purposes: permanent record of the run for the duration of the run, and recovery state for re-anchor wipes. The log is removed by the cleanup step at the end of a successful run; on failure it stays for debugging.
 
 The log includes:
 

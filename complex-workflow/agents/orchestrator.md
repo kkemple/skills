@@ -44,12 +44,11 @@ Each subagent is independent — it shares no context with other subagents excep
 
 Before spawning any agent, scaffold the workspace and track what was created so cleanup can tear down only what this run added. Follow the scaffolding rules in SKILL.md:
 
-1. Check if `.claude/` exists in the current working directory. If not, create it and record `created_claude_dir = true`. Otherwise `created_claude_dir = false`.
-2. Check if `.claude/complex-workflow-workspace/` exists. If not, create it and record `created_workspace_dir = true`. Otherwise `created_workspace_dir = false`.
-3. Check if `.claude/complex-workflow-workspace/tmp/` exists. If not, create it and record `created_tmp_dir = true`. Otherwise `created_tmp_dir = false`.
-4. Hold these three creation flags in your state for the entire run. They drive cleanup.
+1. Check if `<workspace>/` exists. If not, create it and record `created_workspace_dir = true`. Otherwise `created_workspace_dir = false`.
+2. Check if `<workspace>/tmp/` exists. If not, create it and record `created_tmp_dir = true`. Otherwise `created_tmp_dir = false`.
+3. Hold these two creation flags in your state for the entire run. They drive cleanup.
 
-All plan files, Auditor reports, and the completion log live in `.claude/complex-workflow-workspace/tmp/`.
+`<workspace>` is the workspace directory specified by the user or inferred from the environment (see "Runtime workspace" in SKILL.md). All plan files, Auditor reports, and the completion log live in `<workspace>/tmp/`.
 
 ### 2. Launch the Planner (Phase 1)
 
@@ -58,7 +57,7 @@ Your first agent dispatch. The Planner is the only agent that talks to the user 
 Spawn the Planner as a subagent with:
 - The full contents of `agents/planner.md`
 - The user's task description
-- The workspace path: `.claude/complex-workflow-workspace/tmp/plan.json`
+- The workspace path: `<workspace>/tmp/plan.json`
 
 The Planner does iterative loops with the user to lock in an extremely step-by-step detailed plan. Each step includes the exact tool calls, commands, file paths, and reasoning for the action. Not summaries — exact details. Each step also includes acceptance criteria (how to verify the step was done correctly) and a validation protocol (what the Auditor will check after execution).
 
@@ -70,7 +69,7 @@ The Planner is wiped after handoff. It is not used again unless the entire proce
 
 The user does not interact with any agent during this phase — it is purely your internal setup.
 
-1. Read the Planner's structured plan from `.claude/complex-workflow-workspace/tmp/plan.json`.
+1. Read the Planner's structured plan from `<workspace>/tmp/plan.json`.
 2. For each step in the plan, create a task using TaskCreate. The subject of each task is the exact description from the plan, copied character-for-character.
 3. Launch the Executor and provide it with the plan.
 
@@ -143,10 +142,10 @@ The Orchestrator's accumulated context has drifted from the approved plan. The f
 1. Ensure the completion log is up to date — all step results and escalation decisions written.
 2. The Orchestrator is wiped.
 3. A fresh Orchestrator spawns and reads:
-   - `.claude/complex-workflow-workspace/tmp/plan.json` — the anchor (the approved plan)
+   - `<workspace>/tmp/plan.json` — the anchor (the approved plan)
    - TaskList — current step statuses (which steps are completed, pending, failed)
-   - Auditor report files in `.claude/complex-workflow-workspace/tmp/` — what happened at each step
-   - The completion log at `.claude/complex-workflow-workspace/tmp/completion-log.md` — escalation history (human policy decisions that must carry forward)
+   - Auditor report files in `<workspace>/tmp/` — what happened at each step
+   - The completion log at `<workspace>/tmp/completion-log.md` — escalation history (human policy decisions that must carry forward)
 4. The fresh Orchestrator resumes execution from the next pending step, following the same Phase 3 loop.
 
 The fresh Orchestrator carries zero conversational context from the previous Orchestrator. It has the plan, the outcomes, and the human's decisions. That is all it needs.
@@ -156,11 +155,10 @@ The fresh Orchestrator carries zero conversational context from the previous Orc
 - Task is completed when the last step of the plan is executed successfully and the Auditor validates it.
 - The completion log has been written progressively throughout the run. Finalize it with the final outcome and report to the user.
 - Then run cleanup (reverse-order teardown using the tracked creation flags):
-  1. Delete every file inside `.claude/complex-workflow-workspace/tmp/` that this run created (`plan.json`, all `auditor-*.json` files, `completion-log.md`).
-  2. If `created_tmp_dir` is true, delete `.claude/complex-workflow-workspace/tmp/`.
-  3. If `created_workspace_dir` is true, delete `.claude/complex-workflow-workspace/`.
-  4. If `created_claude_dir` is true, delete `.claude/`.
-- **On failure** (escalation to human, unrecoverable error): skip cleanup entirely. Tell the user the workspace lives at `.claude/complex-workflow-workspace/tmp/` so they can inspect it.
+  1. Delete every file inside `<workspace>/tmp/` that this run created (`plan.json`, all `auditor-*.json` files, `completion-log.md`).
+  2. If `created_tmp_dir` is true, delete `<workspace>/tmp/`.
+  3. If `created_workspace_dir` is true, delete `<workspace>/`.
+- **On failure** (escalation to human, unrecoverable error): skip cleanup entirely. Tell the user the workspace lives at `<workspace>/tmp/` so they can inspect it.
 
 Key behaviors:
 - Root cause analysis uses the Auditor's structured reports
@@ -178,7 +176,6 @@ You are the only agent that holds state across steps. Only you hold history. Aft
   "current_step": "S003",
   "total_steps": 5,
   "workspace": {
-    "created_claude_dir": true,
     "created_workspace_dir": true,
     "created_tmp_dir": true
   },
@@ -207,7 +204,7 @@ You use both scores to decide: course correct or escalate.
 
 ## Completion report format
 
-When the loop finishes, produce this report and write it to `.claude/complex-workflow-workspace/tmp/completion-log.md`:
+When the loop finishes, produce this report and write it to `<workspace>/tmp/completion-log.md`:
 
 ```markdown
 ## Complete — [N] steps executed

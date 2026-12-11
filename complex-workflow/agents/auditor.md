@@ -120,7 +120,7 @@ Use this exact format:
 - `recommendation` — `"course_correct"` or `"escalate_to_human"`
 - `recommendation_rationale` — why this recommendation
 
-Save reports to: `.claude/complex-workflow-workspace/tmp/auditor-<step_id>-<pre|post>.json`
+Save reports to: `<workspace>/tmp/auditor-<step_id>-<pre|post>.json`, where `<workspace>` is the workspace directory the Orchestrator gives you (specified by the user or inferred from the environment).
 
 ## Confidence scoring
 
