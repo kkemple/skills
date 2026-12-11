@@ -59,7 +59,7 @@ Present all of this to the user. Wait for approval before generating.
 
 Read `references/architecture-overview.md` for context on the convergence architecture if you haven't already.
 
-1. Copy the bundled template from `assets/template/` to `.claude/skills/<skill-name>/`
+1. Copy the bundled template from `assets/template/` to `<skill-name>/` in your agent's skills directory
 2. Update `SKILL.md` frontmatter: `name` (must match directory name, lowercase, hyphens only) and `description` (include trigger phrases specific to this domain)
 3. Remove the instantiation checklist from `SKILL.md` (lines 10-21 of the template — it's scaffolding that doesn't belong in a real skill)
 4. Replace the `<!-- DOMAIN: -->` pre-flight placeholder with domain-specific checks
@@ -83,7 +83,7 @@ After generating, verify:
 - [ ] `domain.md` and `context.md` are filled in (not just template comments)
 - [ ] Constraint IDs are sequential (C01, C02... for hard-reject; C10, C11... for scored)
 - [ ] `scripts/` has a validator that runs, emits structured JSON, and exits 1 on the seeded-defect fixture
-- [ ] `evals/cases/<id>/case.json` has at least one seeded-defect case per hard-reject class; each fixture exists and each case passes `run.py validate`
+- [ ] `evals/cases/<id>/case.json` has at least one seeded-defect case per hard-reject class; each case follows the case format in the repository README (`case.json`, `fixtures/`, `ref.md`, `mutants/`, and a local deterministic grader); any runner that follows that format can check it
 - [ ] The loop bound and the fallback (residual to the human) are stated in `SKILL.md`
 
 Report what was generated: file list, constraint count, and a summary of the skill's scope.

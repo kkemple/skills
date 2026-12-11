@@ -18,7 +18,7 @@ Copy this template directory, rename it, and fill in the domain-specific content
 - [ ] Replace the `<!-- DOMAIN: -->` confidence rubric in SKILL.md with domain-specific thresholds (or keep defaults)
 - [ ] Add the authoritative deterministic validator to `scripts/` (required; see `scripts/README.md` for the pattern): the same check that gates acceptance in production (compiler, schema validator, linter, test runner), emitting findings JSON with exit codes 0/1/2
 - [ ] Populate `references/gotchas.md` after first real run — add entries whenever an agent gets something wrong
-- [ ] Fill in `evals/cases/<id>/case.json` (required; schema in the skill-evals harness): at least one case with a seeded defect per hard-reject constraint class, graded on the first attempt by a deterministic grader
+- [ ] Fill in `evals/cases/<id>/case.json` (required; use the case format in the repository README, which any runner that follows that format can check): at least one case with a seeded defect per hard-reject constraint class, graded on the first attempt by a deterministic grader
 
 ## Ontology
 
