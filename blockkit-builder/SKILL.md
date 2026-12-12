@@ -102,9 +102,9 @@ Orchestrator dispatches Validator + Optimizer (parallel)
 
 Before pre-flight checks, the orchestrator scaffolds the workspace and tracks what it created so cleanup can tear down only what this run added:
 
-- [ ] Check if `<workspace>/` exists; if not, create it and record `created_workspace_dir = true`
+- [ ] Check if `<workspace>/` exists; if not, create it. Never delete `<workspace>/` during cleanup, because it holds `logs/`.
 - [ ] Check if `<workspace>/tmp/` exists; if not, create it and record `created_tmp_dir = true`
-- [ ] Hold the two creation flags in orchestrator state for the entire run
+- [ ] Hold `created_tmp_dir` in orchestrator state for the entire run
 
 `<workspace>` is a workspace directory specified by the user or inferred from the environment, for example `blockkit-builder-workspace/` in the current working directory of the project where the skill is invoked.
 
@@ -145,7 +145,8 @@ The very last action on successful completion. Tears down only what this run cre
 
 1. Delete every file inside `<workspace>/tmp/` that this run created (`artifact.json`, etc.). The completion report in `<workspace>/logs/` persists across runs — cleanup only touches files this run created.
 2. If `created_tmp_dir` is true, delete `<workspace>/tmp/`
-3. If `created_workspace_dir` is true, delete `<workspace>/`
+
+Never delete `<workspace>/` itself or anything under `<workspace>/logs/`. The completion reports in `logs/` persist across runs.
 
 **On failure** (residual surfaced, post-generation pre-flight failed, or any unrecoverable error): skip cleanup entirely. Tell the user the workspace lives at `<workspace>/tmp/` so they can inspect it.
 

@@ -43,9 +43,9 @@ Mark each task in_progress when starting it and completed when done. If the fix 
 
 Before pre-flight, scaffold the workspace and track what was created so cleanup can tear down only what this run added. `<workspace>` is the workspace directory specified by the user or inferred from the environment (see Pre-flight, Workspace setup, in SKILL.md).
 
-1. Check if `<workspace>/` exists. If not, create it and record `created_workspace_dir = true`. Otherwise `created_workspace_dir = false`.
+1. Check if `<workspace>/` exists. If not, create it. Never delete `<workspace>/` during cleanup, because it holds `logs/`.
 2. Check if `<workspace>/tmp/` exists. If not, create it and record `created_tmp_dir = true`. Otherwise `created_tmp_dir = false`.
-3. Hold these two creation flags in orchestrator state for the entire run. They drive cleanup.
+3. Hold `created_tmp_dir` in orchestrator state for the entire run. It drives cleanup.
 
 ### 1. Pre-flight
 
@@ -148,7 +148,8 @@ The very last action on successful completion. Tear down only what this run crea
 
 1. Delete every file inside `<workspace>/tmp/` that this run created (including `artifact.json`). The completion report in `<workspace>/logs/` is permanent and persists across runs. Cleanup only touches files under `tmp/`.
 2. If `created_tmp_dir` is true, delete `<workspace>/tmp/`.
-3. If `created_workspace_dir` is true, delete `<workspace>/`.
+
+Never delete `<workspace>/` itself or anything under `<workspace>/logs/`. The completion reports in `logs/` persist across runs.
 
 **On failure** (residual surfaced to human, post-generation pre-flight failed, or any unrecoverable error): skip cleanup entirely. Tell the user the workspace path so they can inspect it: `<workspace>/tmp/`.
 
@@ -161,7 +162,6 @@ You are the only agent that holds state. Maintain across rounds:
   "iteration": 2,
   "max_iterations": 3,
   "workspace": {
-    "created_workspace_dir": true,
     "created_tmp_dir": true
   },
   "history": [
