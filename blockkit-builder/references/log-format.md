@@ -3,10 +3,10 @@
 ## Where logs go
 
 ```
-.claude/blockkit-builder-workspace/logs/<YYYY-MM-DD>-<HHMMSS>-<surface>.md
+<workspace>/logs/<YYYY-MM-DD>-<HHMMSS>-<surface>.md
 ```
 
-The workspace directory is scaffolded by the orchestrator at the start of the run. The `logs/` subdirectory is created on first write if it does not yet exist. Logs are permanent — they survive cleanup and accumulate across runs so future invocations (and the gotcha review) have a record of what happened. Use the surface (`message`, `home`, `modal`) in the filename so logs are easy to scan by surface.
+`<workspace>` is the workspace directory specified by the user or inferred from the environment. It is scaffolded by the orchestrator at the start of the run. The `logs/` subdirectory is created on first write if it does not yet exist. Logs are permanent — they survive cleanup and accumulate across runs so future invocations (and the gotcha review) have a record of what happened. Use the surface (`message`, `home`, `modal`) in the filename so logs are easy to scan by surface.
 
 ## What gets logged
 

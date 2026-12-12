@@ -41,12 +41,11 @@ Mark each task in_progress when starting it and completed when done. If the fix 
 
 ### 0. Workspace setup
 
-Before pre-flight, scaffold the workspace and track what was created so cleanup can tear down only what this run added.
+Before pre-flight, scaffold the workspace and track what was created so cleanup can tear down only what this run added. `<workspace>` is the workspace directory specified by the user or inferred from the environment (see Pre-flight, Workspace setup, in SKILL.md).
 
-1. Check if `.claude/` exists in the current working directory. If not, create it and record `created_claude_dir = true`. Otherwise `created_claude_dir = false`.
-2. Check if `.claude/blockkit-builder-workspace/` exists. If not, create it and record `created_workspace_dir = true`. Otherwise `created_workspace_dir = false`.
-3. Check if `.claude/blockkit-builder-workspace/tmp/` exists. If not, create it and record `created_tmp_dir = true`. Otherwise `created_tmp_dir = false`.
-4. Hold these three creation flags in orchestrator state for the entire run. They drive cleanup.
+1. Check if `<workspace>/` exists. If not, create it and record `created_workspace_dir = true`. Otherwise `created_workspace_dir = false`.
+2. Check if `<workspace>/tmp/` exists. If not, create it and record `created_tmp_dir = true`. Otherwise `created_tmp_dir = false`.
+3. Hold these two creation flags in orchestrator state for the entire run. They drive cleanup.
 
 ### 1. Pre-flight
 
@@ -60,7 +59,7 @@ Determine the invocation mode:
 - Determine the generation mode:
   - **Interactive** (default) — the user wants help figuring out what to build. The Generator will interview them, propose a UI plan, iterate until confirmed, then produce JSON.
   - **Auto** — the input is already clear (API response, specification, explicit description, or invoked by another LLM). The Generator produces JSON directly without interviewing.
-- The artifact will be written to `.claude/blockkit-builder-workspace/tmp/artifact.json`.
+- The artifact will be written to `<workspace>/tmp/artifact.json`.
 - Proceed to step 1b (Generate).
 
 If pre-flight fails in either mode, stop at this step and report what's missing. The loop only begins after pre-flight passes.
@@ -72,7 +71,7 @@ If the user wants Block Kit JSON produced (Mode B):
 1. Dispatch the Generator agent with:
    - The mode: interactive or auto
    - The user's description, requirement, or input data
-   - The artifact write path: `.claude/blockkit-builder-workspace/tmp/artifact.json`
+   - The artifact write path: `<workspace>/tmp/artifact.json`
    - The target surface (if specified by the user; otherwise let the Generator infer)
 
 2. Wait for the Generator's summary response. In interactive mode, the Generator will interview the user, propose a UI plan, iterate until confirmed, then produce the JSON. In auto mode, the Generator produces JSON directly.
@@ -131,13 +130,13 @@ Return to step 2: dispatch validator and optimizer again in parallel for a fresh
 
 ### 5b. Write log
 
-After the convergence loop terminates (clean, bound hit with residual resolved, or unrecoverable failure), and before the Output handoff, write the completion report to `.claude/blockkit-builder-workspace/logs/` following the instructions in `references/log-format.md`. This is a permanent record — the full completion report, unsummarized. The log survives Cleanup and accumulates across runs so the gotcha review has historical context.
+After the convergence loop terminates (clean, bound hit with residual resolved, or unrecoverable failure), and before the Output handoff, write the completion report to `<workspace>/logs/` following the instructions in `references/log-format.md`. This is a permanent record — the full completion report, unsummarized. The log survives Cleanup and accumulates across runs so the gotcha review has historical context.
 
 ### 6. Output handoff
 
 After the convergence loop terminates successfully (clean or bound hit with residual resolved), before cleanup:
 
-1. Read the final artifact at `.claude/blockkit-builder-workspace/tmp/artifact.json`.
+1. Read the final artifact at `<workspace>/tmp/artifact.json`.
 2. Print the full JSON to chat in a fenced ```json code block so the user can copy it directly.
 3. Ask the user: "Do you want to (a) copy the JSON from chat above, or (b) write it to a file path?"
 4. If the user chooses (b), get the file path from them and write the artifact to that path.
@@ -147,12 +146,11 @@ After the convergence loop terminates successfully (clean or bound hit with resi
 
 The very last action on successful completion. Tear down only what this run created, in reverse order:
 
-1. Delete every file inside `.claude/blockkit-builder-workspace/tmp/` that this run created (including `artifact.json`). The completion report in `.claude/blockkit-builder-workspace/logs/` is permanent and persists across runs. Cleanup only touches files under `tmp/`.
-2. If `created_tmp_dir` is true, delete `.claude/blockkit-builder-workspace/tmp/`.
-3. If `created_workspace_dir` is true, delete `.claude/blockkit-builder-workspace/`.
-4. If `created_claude_dir` is true, delete `.claude/`.
+1. Delete every file inside `<workspace>/tmp/` that this run created (including `artifact.json`). The completion report in `<workspace>/logs/` is permanent and persists across runs. Cleanup only touches files under `tmp/`.
+2. If `created_tmp_dir` is true, delete `<workspace>/tmp/`.
+3. If `created_workspace_dir` is true, delete `<workspace>/`.
 
-**On failure** (residual surfaced to human, post-generation pre-flight failed, or any unrecoverable error): skip cleanup entirely. Tell the user the workspace path so they can inspect it: `.claude/blockkit-builder-workspace/tmp/`.
+**On failure** (residual surfaced to human, post-generation pre-flight failed, or any unrecoverable error): skip cleanup entirely. Tell the user the workspace path so they can inspect it: `<workspace>/tmp/`.
 
 ## State tracking
 
@@ -163,7 +161,6 @@ You are the only agent that holds state. Maintain across rounds:
   "iteration": 2,
   "max_iterations": 3,
   "workspace": {
-    "created_claude_dir": true,
     "created_workspace_dir": true,
     "created_tmp_dir": true
   },
